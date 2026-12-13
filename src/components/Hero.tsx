@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import profileImg from '../assets/profile.png'
+import wordmark from '../assets/logo-wordmark.svg'
 import './Hero.css'
 
 const fadeUp = (delay: number) => ({
@@ -15,11 +16,24 @@ const fadeIn = (delay: number) => ({
   transition: { duration: 0.8, delay, ease: 'easeOut' as const },
 })
 
-const NAV_ITEMS = ['Home', 'About', 'Projects', 'Experience', 'Contact']
+const NAV_ITEMS = ['Home', 'About', 'Skills']
 
 const Hero: React.FC = () => {
+  const [activeSection, setActiveSection] = useState('home')
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map(item => document.getElementById(item.toLowerCase())).filter((section): section is HTMLElement => section !== null)
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+      if (visible) setActiveSection(visible.target.id)
+    }, { threshold: [0.25, 0.5, 0.75] })
+    sections.forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <section
+      id="home"
       className="hero-glow"
       style={{
         position: 'relative', width: '100%', height: '100vh',
@@ -35,23 +49,17 @@ const Hero: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
       >
-        <span style={{
-          fontFamily: "'Playfair Display', serif", fontStyle: 'italic',
-          fontWeight: 400, fontSize: '1.2rem', color: '#ffffff', letterSpacing: '0.02em',
-          whiteSpace: 'nowrap',
-        }}>
-          Divyank Prajapati
-        </span>
+        <a className="hero-brand" href="#home" aria-label="Divyank Prajapati home">
+          <img src={wordmark} alt="Divyank Prajapati, Full Stack Developer" />
+        </a>
 
         <ul className="hero-nav-links">
           {NAV_ITEMS.map((item, i) => (
             <motion.li key={item} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 + i * 0.07 }}>
               <a
                 href={`#${item.toLowerCase()}`}
-                className="nav-link"
-                style={{ color: '#aaaaaa', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 400, letterSpacing: '0.02em', position: 'relative', paddingBottom: '4px' }}
-                onMouseEnter={e => (e.currentTarget.style.color = '#ffffff')}
-                onMouseLeave={e => (e.currentTarget.style.color = '#aaaaaa')}
+                className={`nav-link${activeSection === item.toLowerCase() ? ' is-active' : ''}`}
+                aria-current={activeSection === item.toLowerCase() ? 'location' : undefined}
               >
                 {item}
               </a>
@@ -108,13 +116,13 @@ const Hero: React.FC = () => {
         </motion.div>
 
         {/* Center photo */}
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2, display: 'flex', justifyContent: 'center' }}>
+        <div className="hero-portrait-wrap">
           <motion.div
             className="photo-mask"
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.2, ease: 'easeOut' }}
-            style={{ width: '400px', height: '68vh', position: 'relative', flexShrink: 0 }}
+            style={{ width: '400px', height: '62vh', position: 'relative', flexShrink: 0 }}
           >
             <div className="photo-fade" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%', zIndex: 3 }} />
             <img src={profileImg} alt="Divyank Prajapati"
@@ -141,7 +149,7 @@ const Hero: React.FC = () => {
             style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic', margin: '0 0 14px' }}
           >
             <span className="hero-name-white">Divyank </span>
-            <span className="hero-name-purple">Prajapati</span>
+            <span className="hero-name-accent">Prajapati</span>
           </motion.h1>
 
           <motion.p className="hero-desc" {...fadeUp(0.65)}>
@@ -163,14 +171,6 @@ const Hero: React.FC = () => {
             >✉ Contact Me</motion.a>
           </motion.div>
         </div>
-
-        {/* Scroll down */}
-        <motion.div className="hero-scroll" {...fadeIn(1.2)}>
-          <div style={{ width: '22px', height: '34px', border: '1.5px solid #555555', borderRadius: '11px', display: 'flex', justifyContent: 'center', paddingTop: '5px' }}>
-            <div className="scroll-dot" style={{ width: '3px', height: '6px', background: '#ffffff', borderRadius: '2px' }} />
-          </div>
-          <span>Scroll Down</span>
-        </motion.div>
 
       </div>{/* end hero-desktop-only */}
 
@@ -197,7 +197,7 @@ const Hero: React.FC = () => {
             style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}
           >
             <span className="hero-name-white">Divyank </span>
-            <span className="hero-name-purple">Prajapati</span>
+            <span className="hero-name-accent">Prajapati</span>
           </motion.h1>
 
           <motion.p className="hero-desc" {...fadeUp(0.5)}>

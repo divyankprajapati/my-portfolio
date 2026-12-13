@@ -1,4 +1,4 @@
-/* ── Skills Section ── */
+﻿/* â”€â”€ Skills Section â”€â”€ */
 .skills-section {
   position: relative;
   width: 100%;
@@ -14,7 +14,7 @@
   box-sizing: border-box;
 }
 
-/* ── Corner decorations ── */
+/* â”€â”€ Corner decorations â”€â”€ */
 .skills-corner-tl {
   position: absolute;
   top: -100px; left: -100px;
@@ -32,7 +32,7 @@
   pointer-events: none;
 }
 
-/* ── Dot grids ── */
+/* â”€â”€ Dot grids â”€â”€ */
 .skills-dots {
   position: absolute;
   width: 110px; height: 140px;
@@ -43,7 +43,7 @@
 .skills-dots-tr { top: 24px; right: 24px; }
 .skills-dots-bl { bottom: 80px; left: 24px; }
 
-/* ── Header ── */
+/* â”€â”€ Header â”€â”€ */
 .skills-header {
   text-align: center;
   margin-bottom: 28px;
@@ -89,7 +89,7 @@
   margin: 0 auto;
 }
 
-/* ── Main layout ── */
+/* â”€â”€ Main layout â”€â”€ */
 .skills-body {
   display: grid;
   grid-template-columns: 340px 1fr;
@@ -102,7 +102,7 @@
   box-sizing: border-box;
 }
 
-/* ── Orbit wheel ── */
+/* â”€â”€ Orbit wheel â”€â”€ */
 .skills-orbit-wrap {
   display: flex;
   flex-direction: column;
@@ -138,7 +138,7 @@
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 100px; height: 100px;
-  background: radial-gradient(circle, #1a1a2e 0%, #0d0d1a 100%);
+  background: radial-gradient(circle, #1a1a1a 0%, #0d0d0d 100%);
   border: 1.5px solid rgba(201,168,76,0.4);
   border-radius: 50%;
   display: flex;
@@ -156,7 +156,7 @@
 .skills-orbit-icon {
   position: absolute;
   width: 58px; height: 58px;
-  background: #111118;
+  background: #111112;
   border: 1.5px solid rgba(255,255,255,0.1);
   border-radius: 14px;
   display: flex;
@@ -188,7 +188,7 @@
 .skills-orbit-dot.d1 { top: 38%;  left: 2px; }
 .skills-orbit-dot.d2 { top: 10%;  right: 28%; }
 
-/* ── Explore button ── */
+/* â”€â”€ Explore button â”€â”€ */
 .skills-btn {
   display: inline-flex;
   align-items: center;
@@ -210,7 +210,7 @@
   border-color: #ffffff;
 }
 
-/* ── Skill cards grid ── */
+/* â”€â”€ Skill cards grid â”€â”€ */
 .skills-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -257,7 +257,7 @@
   margin-bottom: 12px;
 }
 
-/* ── Tech icons row ── */
+/* â”€â”€ Tech icons row â”€â”€ */
 .skills-tech-row {
   display: flex;
   gap: 16px;
@@ -294,7 +294,7 @@
 }
 
 
-/* ── Responsive ── */
+/* â”€â”€ Responsive â”€â”€ */
 @media (max-width: 1024px) {
   .skills-section { height: auto; min-height: 100vh; padding: 60px 0; }
   .skills-body { grid-template-columns: 1fr; padding: 0 40px; gap: 32px; }

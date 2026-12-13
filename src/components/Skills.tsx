@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { motion } from 'framer-motion'
 import {
   SiReact, SiNextdotjs, SiHtml5, SiCss, SiTailwindcss,
@@ -21,7 +21,7 @@ const fadeIn = (delay: number) => ({
   transition: { duration: 0.8, delay, ease: 'easeOut' as const },
 })
 
-/* ── Skill cards ── */
+/* â”€â”€ Skill cards â”€â”€ */
 const SKILL_CARDS = [
   {
     title: 'Frontend',
@@ -32,11 +32,11 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'React',        icon: <SiReact />,       color: '#61DAFB' },
-      { label: 'Next.js',      icon: <SiNextdotjs />,   color: '#ffffff' },
-      { label: 'HTML5',        icon: <SiHtml5 />,       color: '#E34F26' },
-      { label: 'CSS3',         icon: <SiCss />,         color: '#1572B6' },
-      { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#06B6D4' },
+      { label: 'React',        icon: <SiReact />,       color: '#c9a84c' },
+      { label: 'Next.js',      icon: <SiNextdotjs />,   color: '#c9a84c' },
+      { label: 'HTML5',        icon: <SiHtml5 />,       color: '#c9a84c' },
+      { label: 'CSS3',         icon: <SiCss />,         color: '#c9a84c' },
+      { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#c9a84c' },
     ],
   },
   {
@@ -48,10 +48,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'Node.js',    icon: <SiNodedotjs />, color: '#339933' },
-      { label: 'Express.js', icon: <SiExpress />,   color: '#ffffff' },
-      { label: 'Python',     icon: <SiPython />,    color: '#3776AB' },
-      { label: 'Java',       icon: <FaJava />,      color: '#ED8B00' },
+      { label: 'Node.js',    icon: <SiNodedotjs />, color: '#c9a84c' },
+      { label: 'Express.js', icon: <SiExpress />,   color: '#c9a84c' },
+      { label: 'Python',     icon: <SiPython />,    color: '#c9a84c' },
+      { label: 'Java',       icon: <FaJava />,      color: '#c9a84c' },
     ],
   },
   {
@@ -63,10 +63,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'MongoDB',  icon: <SiMongodb />,  color: '#47A248' },
-      { label: 'MySQL',    icon: <SiMysql />,    color: '#4479A1' },
-      { label: 'Firebase', icon: <SiFirebase />, color: '#FFCA28' },
-      { label: 'GitHub',   icon: <SiGithub />,   color: '#ffffff' },
+      { label: 'MongoDB',  icon: <SiMongodb />,  color: '#c9a84c' },
+      { label: 'MySQL',    icon: <SiMysql />,    color: '#c9a84c' },
+      { label: 'Firebase', icon: <SiFirebase />, color: '#c9a84c' },
+      { label: 'GitHub',   icon: <SiGithub />,   color: '#c9a84c' },
     ],
   },
   {
@@ -78,21 +78,21 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'Git',     icon: <SiGit />,    color: '#F05032' },
-      { label: 'Docker',  icon: <SiDocker />, color: '#2496ED' },
-      { label: 'VS Code', icon: <VscCode />,  color: '#007ACC' },
-      { label: 'Linux',   icon: <SiLinux />,  color: '#FCC624' },
+      { label: 'Git',     icon: <SiGit />,    color: '#c9a84c' },
+      { label: 'Docker',  icon: <SiDocker />, color: '#c9a84c' },
+      { label: 'VS Code', icon: <VscCode />,  color: '#c9a84c' },
+      { label: 'Linux',   icon: <SiLinux />,  color: '#c9a84c' },
     ],
   },
 ]
 
-/* ── Orbit icons ── */
+/* â”€â”€ Orbit icons â”€â”€ */
 const ORBIT_ICONS = [
-  { icon: <SiReact />,      color: '#61DAFB', pos: 'pos-top',   label: 'React'      },
-  { icon: <SiTailwindcss />,color: '#06B6D4', pos: 'pos-right', label: 'Tailwind'   },
-  { icon: <SiNodedotjs />,  color: '#339933', pos: 'pos-left',  label: 'Node.js'    },
-  { icon: <SiMongodb />,    color: '#47A248', pos: 'pos-bot-l', label: 'MongoDB'    },
-  { icon: <SiTypescript />, color: '#3178C6', pos: 'pos-bot-r', label: 'TypeScript' },
+  { icon: <SiReact />,      color: '#c9a84c', pos: 'pos-top',   label: 'React'      },
+  { icon: <SiTailwindcss />,color: '#c9a84c', pos: 'pos-right', label: 'Tailwind'   },
+  { icon: <SiNodedotjs />,  color: '#c9a84c', pos: 'pos-left',  label: 'Node.js'    },
+  { icon: <SiMongodb />,    color: '#c9a84c', pos: 'pos-bot-l', label: 'MongoDB'    },
+  { icon: <SiTypescript />, color: '#c9a84c', pos: 'pos-bot-r', label: 'TypeScript' },
 ]
 
 const Skills: React.FC = () => {
@@ -104,7 +104,7 @@ const Skills: React.FC = () => {
       <div className="skills-dots skills-dots-tr" />
       <div className="skills-dots skills-dots-bl" />
 
-      {/* ── Header ── */}
+      {/* â”€â”€ Header â”€â”€ */}
       <div className="skills-header">
         <motion.div className="skills-label" {...fadeIn(0.1)}>
           <span className="skills-label-line" />
@@ -124,10 +124,10 @@ const Skills: React.FC = () => {
         </motion.p>
       </div>
 
-      {/* ── Body ── */}
+      {/* â”€â”€ Body â”€â”€ */}
       <div className="skills-body">
 
-        {/* ── Left: orbit wheel ── */}
+        {/* â”€â”€ Left: orbit wheel â”€â”€ */}
         <motion.div className="skills-orbit-wrap" {...fadeIn(0.3)}>
           <div className="skills-orbit">
             <div className="skills-orbit-ring" />
@@ -159,11 +159,11 @@ const Skills: React.FC = () => {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
           >
-            Explore My Projects →
+            Explore My Projects â†’
           </motion.a>
         </motion.div>
 
-        {/* ── Right: 2×2 cards ── */}
+        {/* â”€â”€ Right: 2Ã—2 cards â”€â”€ */}
         <div className="skills-cards">
           {SKILL_CARDS.map((card, i) => (
             <motion.div
