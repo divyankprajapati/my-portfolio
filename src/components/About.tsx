@@ -1,174 +1,152 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React, { useEffect, useRef } from 'react'
+import {
+  Briefcase,
+  Code2,
+  GraduationCap,
+  MapPin,
+  Sparkles,
+  Target,
+} from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import './About.css'
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: [0.25, 0.1, 0.25, 1] as const },
-})
-
-const fadeIn = (delay: number) => ({
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  transition: { duration: 0.8, delay, ease: 'easeOut' as const },
-})
-
-const STATS = [
+const DETAILS = [
+  { label: 'Location', value: 'Mehsana, Gujarat, India 384325', icon: MapPin },
+  { label: 'Current Role', value: 'Full Stack Developer at Limbani Software', icon: Briefcase },
+  { label: 'Education', value: 'B.E. Computer · 7.74 CGPA', icon: GraduationCap },
   {
-    number: '1+',
-    label: 'Years Experience',
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
-      </svg>
-    ),
-  },
-  {
-    number: '10+',
-    label: 'Projects Completed',
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-      </svg>
-    ),
-  },
-  {
-    number: '100%',
-    label: 'Dedication',
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
-      </svg>
-    ),
-  },
-  {
-    number: 'Always',
-    label: 'Learning & Growing',
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
-      </svg>
-    ),
+    label: 'Specialty',
+    value: 'MERN Stack (React.js, Node.js, Express.js, MongoDB), REST APIs, AI Agents and Prompt Engineering, testing and performance optimization',
+    icon: Sparkles,
   },
 ]
 
-const About: React.FC = () => {
+const TIMELINE_ITEMS = [
+  {
+    title: <><span>What I </span><em>do</em></>,
+    text: 'I build modern, responsive and user-friendly web applications using React, Next.js, Node.js and more.',
+    icon: Code2,
+  },
+  {
+    title: <><span>My career </span><em>goals</em></>,
+    text: 'To become a highly skilled Full Stack Developer, contribute to impactful projects and grow into a technical leader while helping the community through knowledge sharing and innovation.',
+    icon: Target,
+  },
+]
+
+type Detail = (typeof DETAILS)[number]
+
+const DetailRow: React.FC<{ detail: Detail }> = ({ detail }) => {
+  const Icon = detail.icon
+
   return (
-    <section id="about" className="about-section">
+    <div className="about-detail-row">
+      <dt className="about-detail-label">
+        <Icon aria-hidden="true" />
+        <span>{detail.label}</span>
+      </dt>
+      <dd className="about-detail-value">{detail.value}</dd>
+    </div>
+  )
+}
 
-      {/* ── Decorations ── */}
-      <div className="about-corner-tl" />
-      <div className="about-corner-br" />
-      <div className="about-dots about-dots-tl" />
-      <div className="about-dots about-dots-br" />
+type TimelineItemData = (typeof TIMELINE_ITEMS)[number]
 
-      {/* ── Main grid ── */}
-      <div className="about-grid">
+const TimelineItem: React.FC<{ item: TimelineItemData; index: number }> = ({ item, index }) => {
+  const Icon = item.icon
 
-        {/* ── Left column ── */}
-        <div>
-          <motion.div className="about-label" {...fadeIn(0.1)}>
-            <span className="about-label-line" />
-            About Me
-            <span className="about-label-line" />
-          </motion.div>
-
-          <motion.h2 className="about-heading" {...fadeUp(0.2)}>
-            <span className="about-heading-white">About </span>
-            <span className="about-heading-gold">Me</span>
-          </motion.h2>
-
-          <motion.p className="about-sublabel" {...fadeIn(0.3)}>
-            LET ME INTRODUCE MYSELF
-          </motion.p>
-
-          <motion.p className="about-body" {...fadeUp(0.4)}>
-            I'm Divyank Prajapati, a passionate Full Stack Developer
-            who loves turning ideas into innovative and scalable web
-            applications. I enjoy working with modern technologies
-            and continuously learning to stay ahead in the tech world.
-          </motion.p>
-
-          <motion.p className="about-body" {...fadeUp(0.5)}>
-            My goal is to build impactful solutions, contribute to
-            exciting projects, and grow as a professional developer.
-          </motion.p>
-
-          <motion.a
-            href="#projects"
-            className="about-btn"
-            {...fadeUp(0.6)}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            Explore My Work →
-          </motion.a>
+  return (
+    <article className="about-timeline-item" style={{ transitionDelay: `${index * 140}ms` }}>
+      <span className="about-timeline-dot" aria-hidden="true" />
+      <div className="about-timeline-card">
+        <div className="about-timeline-icon"><Icon aria-hidden="true" /></div>
+        <div className="about-timeline-copy">
+          <h3 className="about-timeline-title">{item.title}</h3>
+          <p>{item.text}</p>
         </div>
-
-        {/* ── Right column: cards ── */}
-        <div className="about-cards">
-          <motion.div className="about-card" {...fadeUp(0.3)}>
-            <div className="about-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-              </svg>
-            </div>
-            <div>
-              <h3 className="about-card-title">
-                <span className="about-card-title-white">What I </span>
-                <span className="about-card-title-gold">Do</span>
-              </h3>
-              <p className="about-card-text">
-                I build modern, responsive and user-friendly web
-                applications using technologies like React, Next.js,
-                Node.js, and more.
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div className="about-card" {...fadeUp(0.45)}>
-            <div className="about-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
-              </svg>
-            </div>
-            <div>
-              <h3 className="about-card-title">
-                <span className="about-card-title-white">My Career </span>
-                <span className="about-card-title-gold">Goals</span>
-              </h3>
-              <p className="about-card-text">
-                My goal is to become a highly skilled Full Stack Developer,
-                contribute to impactful projects, and grow into a technical
-                leader while helping the community through knowledge
-                sharing and innovation.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-
       </div>
+    </article>
+  )
+}
 
-      {/* ── Stats bar ── */}
-      <motion.div className="about-stats" {...fadeIn(0.6)}>
-        {STATS.map((s, i) => (
-          <motion.div
-            key={s.label}
-            className="about-stat"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.7 + i * 0.1 }}
-          >
-            <span className="about-stat-icon">{s.icon}</span>
-            <div>
-              <div className="about-stat-number">{s.number}</div>
-              <div className="about-stat-label">{s.label}</div>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
+const About: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null)
+  const timelineRef = useRef<HTMLDivElement>(null)
 
+  useEffect(() => {
+    const section = sectionRef.current
+    const items = timelineRef.current?.querySelectorAll<HTMLElement>('.about-timeline-item')
+    if (!section || !items) return
+
+    if (!('IntersectionObserver' in window)) {
+      section.classList.add('is-visible')
+      items.forEach(item => item.classList.add('is-visible'))
+      return
+    }
+
+    const lineObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        section.classList.add('is-visible')
+        lineObserver.disconnect()
+      }
+    }, { threshold: 0.12 })
+
+    const itemObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          itemObserver.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.18 })
+
+    lineObserver.observe(section)
+    items.forEach(item => itemObserver.observe(item))
+
+    return () => {
+      lineObserver.disconnect()
+      itemObserver.disconnect()
+    }
+  }, [])
+
+  return (
+    <section id="about" ref={sectionRef} className="about-section" aria-labelledby="about-heading">
+      <div className="about-glow about-glow-top" aria-hidden="true" />
+      <div className="about-glow about-glow-bottom" aria-hidden="true" />
+
+      <div className="about-layout">
+        <div className="about-profile">
+          <p className="about-label">About Me</p>
+          <h2 id="about-heading" className="about-heading">
+            About <em>Me</em>
+          </h2>
+          <p className="about-kicker">LET ME INTRODUCE MYSELF</p>
+          <p className="about-intro">
+            A passionate Full Stack Developer who loves turning ideas into scalable web applications.
+          </p>
+
+          <dl className="about-details-card">
+            {DETAILS.map(detail => <DetailRow key={detail.label} detail={detail} />)}
+          </dl>
+
+          <div className="about-socials" aria-label="Social profiles">
+            <a className="about-social-card" href="GITHUB_URL" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+              <FaGithub aria-hidden="true" />
+              <span className="about-social-copy"><strong>GitHub</strong><small>github.com/your-username</small></span>
+            </a>
+            <a className="about-social-card" href="LINKEDIN_URL" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+              <FaLinkedin aria-hidden="true" />
+              <span className="about-social-copy"><strong>LinkedIn</strong><small>linkedin.com/in/your-profile</small></span>
+            </a>
+          </div>
+        </div>
+
+        <div className="about-timeline-track" aria-hidden="true"><span /></div>
+
+        <div className="about-timeline" ref={timelineRef} aria-label="About and career goals">
+          {TIMELINE_ITEMS.map((item, index) => <TimelineItem key={index} item={item} index={index} />)}
+        </div>
+      </div>
     </section>
   )
 }
