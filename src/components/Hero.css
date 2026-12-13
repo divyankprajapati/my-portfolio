@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+
+/* Radial spotlight glow behind photo */
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 75vh;
+  background: radial-gradient(ellipse at 50% 25%, rgba(140,140,140,0.2) 0%, rgba(70,70,70,0.07) 50%, transparent 75%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Fade photo edges into dark background */
+.photo-mask {
+  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 50% 42%, black 35%, rgba(0,0,0,0.5) 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 90% at 50% 42%, black 35%, rgba(0,0,0,0.5) 62%, transparent 100%);
+}
+
+/* Bottom gradient fade on photo */
+.photo-fade {
+  background: linear-gradient(to top, #0a0a0a 50%, transparent);
+}
+
+/* Scroll dot bounce */
+.scroll-dot {
+  animation: scrollDot 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+  0%, 100% { transform: translateY(0);    opacity: 1;   }
+  50%       { transform: translateY(8px); opacity: 0.3; }
+}
+
+/* Nav link animated underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #ffffff;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Hero name */
+.hero-name {
+  font-size: clamp(2.4rem, 6.5vw, 6.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.hero-name-white {
+  color: #ffffff;
+}
+
+.hero-name-purple {
+  color: #8B5CF6;
+}
+
+/* Hero description */
+.hero-desc {
+  font-size: 0.95rem;
+  color: #cccccc;
+  font-weight: 300;
+  line-height: 1.85;
+  margin: 0 0 24px;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-desc-accent {
+  color: #8B5CF6;
+  font-weight: 400;
+}
