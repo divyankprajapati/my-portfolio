@@ -1,16 +1,68 @@
-# React + Vite
+# Divyank Prajapati — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, dark-themed personal portfolio website built with **React + TypeScript + Vite**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- React 19
+- TypeScript
+- Vite 8
+- CSS (component-scoped)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+my-portfolio/
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── assets/
+│   │   └── profile.jpg          # Hero profile photo
+│   ├── components/
+│   │   ├── Hero.tsx             # Hero section component
+│   │   └── Hero.css             # Hero section styles
+│   ├── App.tsx                  # Root app component
+│   ├── main.tsx                 # Entry point
+│   └── index.css                # Global reset styles
+├── tsconfig.json                # TypeScript config
+├── vite.config.ts               # Vite config
+└── index.html
+```
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## Updates
+
+### v1.1.0
+- Migrated project from JavaScript (`.jsx`) to **TypeScript** (`.tsx`)
+- Added `tsconfig.json` and updated `vite.config.ts`
+- Created `src/components/` folder structure
+- Added **Hero section** (`Hero.tsx` + `Hero.css`) with:
+  - Fixed navbar with logo, nav links, and Resume download button
+  - Full-screen dark background with radial glow effect
+  - Centered profile photo with gradient fade
+  - Overlaid large italic name typography (Playfair Display)
+  - Frontend Developer role label (top left)
+  - "Let's build something great together." tagline (top right)
+  - Contact info block with gold star accent (bottom left)
+  - Subtitle description and CTA buttons (Explore My Work + Contact Me)
+  - Animated scroll indicator
+  - Skills bar and copyright footer
+- Updated `index.html` title and entry point reference
+- Updated global `index.css` with CSS reset
+
+### v1.0.0
+- Initial Vite + React project setup
