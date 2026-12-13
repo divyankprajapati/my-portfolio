@@ -16,7 +16,7 @@ const fadeIn = (delay: number) => ({
   transition: { duration: 0.8, delay, ease: 'easeOut' as const },
 })
 
-const NAV_ITEMS = ['Home', 'About', 'Skills']
+const NAV_ITEMS = ['Home', 'About', 'Skills', 'Experience']
 
 const Hero: React.FC = () => {
   const [activeSection, setActiveSection] = useState('home')
@@ -101,9 +101,6 @@ const Hero: React.FC = () => {
         <motion.div className="hero-side" {...fadeIn(0.6)}
           style={{ position: 'absolute', top: '100px', left: '48px', zIndex: 5, display: 'flex', alignItems: 'center', gap: '14px' }}
         >
-          <span style={{ fontSize: '0.78rem', letterSpacing: '0.14em', color: '#aaaaaa', fontWeight: 300 }}>Fullstack Developer</span>
-          <motion.span initial={{ width: 0 }} animate={{ width: '30px' }} transition={{ duration: 0.8, delay: 1 }}
-            style={{ display: 'inline-block', height: '1px', background: '#aaaaaa' }} />
         </motion.div>
 
         {/* Top right: tagline */}
@@ -122,7 +119,7 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.2, ease: 'easeOut' }}
-            style={{ width: '400px', height: '62vh', position: 'relative', flexShrink: 0 }}
+            style={{ width: 'clamp(260px, 36vw, 380px)', height: '42vh', position: 'relative', flexShrink: 0 }}
           >
             <div className="photo-fade" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%', zIndex: 3 }} />
             <img src={profileImg} alt="Divyank Prajapati"
