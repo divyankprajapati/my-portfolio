@@ -1,30 +1,13 @@
 ﻿.about-section {
-  --about-accent: #c9a84c;
-  --about-accent-light: #c9a84c;
+  --about-accent: var(--page-accent);
+  --about-accent-light: var(--page-accent-light);
   position: relative;
-  isolation: isolate;
   width: 100%;
-  min-height: 100vh;
-  padding: 96px 24px;
-  overflow: hidden;
-  scroll-margin-top: 70px;
-  background: #0b0b0d;
+  padding: var(--section-spacing) var(--page-gutter);
+  background: transparent;
   color: #fff;
   font-family: 'Inter', sans-serif;
 }
-
-.about-glow {
-  position: absolute;
-  z-index: -1;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201, 168, 76, 0.12), transparent 68%);
-  pointer-events: none;
-}
-
-.about-glow-top { top: -260px; left: -190px; }
-.about-glow-bottom { right: -230px; bottom: -270px; }
 
 .about-layout {
   position: relative;
@@ -32,8 +15,7 @@
   grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
   column-gap: 36px;
   align-items: stretch;
-  width: min(100%, 1100px);
-  min-height: 540px;
+  width: min(100%, var(--content-max-width));
   margin: 0 auto;
 }
 
@@ -212,7 +194,6 @@
 .about-timeline-card:hover {
   transform: translateY(-2px);
   border-color: var(--about-accent);
-  box-shadow: 0 8px 28px rgba(201, 168, 76, 0.1);
 }
 
 .about-social-card:focus-visible {
@@ -283,7 +264,6 @@
   border: 2px solid var(--about-accent-light);
   border-radius: 50%;
   background: #0b0b0d;
-  box-shadow: 0 0 14px rgba(201, 168, 76, 0.42);
 }
 
 .about-timeline-card {
@@ -301,9 +281,9 @@
   height: 56px;
   flex: 0 0 56px;
   place-items: center;
-  border: 1px solid rgba(201, 168, 76, 0.7);
+  border: 1px solid rgba(167, 139, 250, 0.7);
   border-radius: 12px;
-  background: rgba(201, 168, 76, 0.1);
+  background: rgba(139, 92, 246, 0.1);
   color: var(--about-accent-light);
 }
 
@@ -334,11 +314,10 @@
 }
 
 @media (max-width: 1023px) {
-  .about-section { padding: 88px 28px; }
+  .about-section { padding: var(--section-spacing) var(--page-gutter); }
   .about-layout {
     display: flex;
-    width: min(100%, 760px);
-    min-height: 0;
+    width: min(100%, var(--content-max-width));
     flex-direction: column;
     gap: 42px;
   }
@@ -369,7 +348,7 @@
 }
 
 @media (max-width: 639px) {
-  .about-section { padding: 76px 20px; }
+  .about-section { padding: var(--section-spacing) var(--page-gutter); }
   .about-layout { gap: 34px; }
   .about-label { font-size: 13px; }
   .about-intro { margin: 13px 0 18px; font-size: 14px; }
