@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import profileImg from '../assets/profile.png'
 import wordmark from '../assets/logo-wordmark.svg'
@@ -124,7 +124,7 @@ const Hero: React.FC = () => {
         <motion.div className="hero-side" {...fadeUp(0.9)}
           style={{ position: 'absolute', left: '48px', top: '50%', zIndex: 5, display: 'flex', flexDirection: 'column', gap: '2px' }}
         >
-          <span style={{ color: '#8b5cf6', fontSize: '1rem', marginBottom: '8px', display: 'block' }}>âœ¦</span>
+          <span style={{ color: '#c9a84c', fontSize: '1rem', marginBottom: '8px', display: 'block' }}>âœ¦</span>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>Mehsana, Gujarat</p>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>India</p>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>+91 9016747804</p>

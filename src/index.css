@@ -2,8 +2,8 @@
 
 :root {
   --page-background: #0b0b0d;
-  --page-accent: #8b5cf6;
-  --page-accent-light: #a78bfa;
+  --page-accent: #c9a84c;
+  --page-accent-light: #e0c46f;
   --content-max-width: 1100px;
   --page-gutter: clamp(1.25rem, 4vw, 4.5rem);
   --section-spacing: clamp(5rem, 10vw, 8rem);

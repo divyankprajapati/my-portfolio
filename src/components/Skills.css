@@ -1,4 +1,4 @@
-﻿/* â”€â”€ Skills Section â”€â”€ */
+/* â”€â”€ Skills Section â”€â”€ */
 .skills-section {
   position: relative;
   width: 100%;
@@ -31,11 +31,11 @@
   margin-bottom: 10px;
 }
 .skills-label-white { color: #ffffff; }
-.skills-label-gold  { color: #8b5cf6; }
+.skills-label-gold  { color: #c9a84c; }
 .skills-label-line {
   display: inline-block;
   width: 40px; height: 1px;
-  background: #8b5cf6;
+  background: #c9a84c;
 }
 
 .skills-heading {
@@ -48,7 +48,7 @@
   letter-spacing: -0.01em;
 }
 .skills-heading-white { color: #ffffff; }
-.skills-heading-gold  { color: #8b5cf6; }
+.skills-heading-gold  { color: #c9a84c; }
 
 .skills-subtext {
   font-size: 0.92rem;
@@ -91,7 +91,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px dashed rgba(139,92,246,0.25);
+  border: 1px dashed rgba(201,168,76,0.25);
 }
 
 /* inner ring */
@@ -99,7 +99,7 @@
   position: absolute;
   inset: 40px;
   border-radius: 50%;
-  border: 1px dashed rgba(139,92,246,0.12);
+  border: 1px dashed rgba(201,168,76,0.12);
 }
 
 /* center code badge */
@@ -109,12 +109,12 @@
   transform: translate(-50%, -50%);
   width: 100px; height: 100px;
   background: radial-gradient(circle, #1a1a1a 0%, #0d0d0d 100%);
-  border: 1.5px solid rgba(139,92,246,0.4);
+  border: 1.5px solid rgba(201,168,76,0.4);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #8b5cf6;
+  color: #c9a84c;
   font-family: 'Inter', monospace;
   font-size: 1.3rem;
   font-weight: 600;
@@ -135,7 +135,7 @@
   transition: border-color 0.25s;
 }
 .skills-orbit-icon:hover {
-  border-color: rgba(139,92,246,0.5);
+  border-color: rgba(201,168,76,0.5);
 }
 
 /* positions: top, right, bottom-left, bottom-right */
@@ -149,7 +149,7 @@
 .skills-orbit-dot {
   position: absolute;
   width: 7px; height: 7px;
-  background: #8b5cf6;
+  background: #c9a84c;
   border-radius: 50%;
 }
 .skills-orbit-dot.d1 { top: 38%;  left: 2px; }
@@ -192,8 +192,8 @@
   transition: border-color 0.25s, background 0.25s;
 }
 .skills-card:hover {
-  border-color: rgba(139,92,246,0.3);
-  background: rgba(139,92,246,0.03);
+  border-color: rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.03);
 }
 
 .skills-card-header {
@@ -204,7 +204,7 @@
 }
 
 .skills-card-icon {
-  color: #8b5cf6;
+  color: #c9a84c;
   flex-shrink: 0;
 }
 
@@ -215,7 +215,7 @@
   margin: 0;
   white-space: nowrap;
 }
-.skills-card-title-gold { color: #8b5cf6; }
+.skills-card-title-gold { color: #c9a84c; }
 
 .skills-card-divider {
   width: 100%;

@@ -1,4 +1,4 @@
-﻿.about-section {
+.about-section {
   --about-accent: var(--page-accent);
   --about-accent-light: var(--page-accent-light);
   position: relative;
@@ -281,9 +281,9 @@
   height: 56px;
   flex: 0 0 56px;
   place-items: center;
-  border: 1px solid rgba(167, 139, 250, 0.7);
+  border: 1px solid rgba(224, 196, 111, 0.7);
   border-radius: 12px;
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(201, 168, 76, 0.1);
   color: var(--about-accent-light);
 }
 

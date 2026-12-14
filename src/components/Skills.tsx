@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
 import {
   SiReact, SiNextdotjs, SiHtml5, SiCss, SiTailwindcss,
@@ -32,11 +32,11 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'React',        icon: <SiReact />,       color: '#8b5cf6' },
-      { label: 'Next.js',      icon: <SiNextdotjs />,   color: '#8b5cf6' },
-      { label: 'HTML5',        icon: <SiHtml5 />,       color: '#8b5cf6' },
-      { label: 'CSS3',         icon: <SiCss />,         color: '#8b5cf6' },
-      { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#8b5cf6' },
+      { label: 'React',        icon: <SiReact />,       color: '#c9a84c' },
+      { label: 'Next.js',      icon: <SiNextdotjs />,   color: '#c9a84c' },
+      { label: 'HTML5',        icon: <SiHtml5 />,       color: '#c9a84c' },
+      { label: 'CSS3',         icon: <SiCss />,         color: '#c9a84c' },
+      { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#c9a84c' },
     ],
   },
   {
@@ -48,10 +48,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'Node.js',    icon: <SiNodedotjs />, color: '#8b5cf6' },
-      { label: 'Express.js', icon: <SiExpress />,   color: '#8b5cf6' },
-      { label: 'Python',     icon: <SiPython />,    color: '#8b5cf6' },
-      { label: 'Java',       icon: <FaJava />,      color: '#8b5cf6' },
+      { label: 'Node.js',    icon: <SiNodedotjs />, color: '#c9a84c' },
+      { label: 'Express.js', icon: <SiExpress />,   color: '#c9a84c' },
+      { label: 'Python',     icon: <SiPython />,    color: '#c9a84c' },
+      { label: 'Java',       icon: <FaJava />,      color: '#c9a84c' },
     ],
   },
   {
@@ -63,10 +63,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'MongoDB',  icon: <SiMongodb />,  color: '#8b5cf6' },
-      { label: 'MySQL',    icon: <SiMysql />,    color: '#8b5cf6' },
-      { label: 'Firebase', icon: <SiFirebase />, color: '#8b5cf6' },
-      { label: 'GitHub',   icon: <SiGithub />,   color: '#8b5cf6' },
+      { label: 'MongoDB',  icon: <SiMongodb />,  color: '#c9a84c' },
+      { label: 'MySQL',    icon: <SiMysql />,    color: '#c9a84c' },
+      { label: 'Firebase', icon: <SiFirebase />, color: '#c9a84c' },
+      { label: 'GitHub',   icon: <SiGithub />,   color: '#c9a84c' },
     ],
   },
   {
@@ -78,21 +78,21 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'Git',     icon: <SiGit />,    color: '#8b5cf6' },
-      { label: 'Docker',  icon: <SiDocker />, color: '#8b5cf6' },
-      { label: 'VS Code', icon: <VscCode />,  color: '#8b5cf6' },
-      { label: 'Linux',   icon: <SiLinux />,  color: '#8b5cf6' },
+      { label: 'Git',     icon: <SiGit />,    color: '#c9a84c' },
+      { label: 'Docker',  icon: <SiDocker />, color: '#c9a84c' },
+      { label: 'VS Code', icon: <VscCode />,  color: '#c9a84c' },
+      { label: 'Linux',   icon: <SiLinux />,  color: '#c9a84c' },
     ],
   },
 ]
 
 /* â”€â”€ Orbit icons â”€â”€ */
 const ORBIT_ICONS = [
-  { icon: <SiReact />,      color: '#8b5cf6', pos: 'pos-top',   label: 'React'      },
-  { icon: <SiTailwindcss />,color: '#8b5cf6', pos: 'pos-right', label: 'Tailwind'   },
-  { icon: <SiNodedotjs />,  color: '#8b5cf6', pos: 'pos-left',  label: 'Node.js'    },
-  { icon: <SiMongodb />,    color: '#8b5cf6', pos: 'pos-bot-l', label: 'MongoDB'    },
-  { icon: <SiTypescript />, color: '#8b5cf6', pos: 'pos-bot-r', label: 'TypeScript' },
+  { icon: <SiReact />,      color: '#c9a84c', pos: 'pos-top',   label: 'React'      },
+  { icon: <SiTailwindcss />,color: '#c9a84c', pos: 'pos-right', label: 'Tailwind'   },
+  { icon: <SiNodedotjs />,  color: '#c9a84c', pos: 'pos-left',  label: 'Node.js'    },
+  { icon: <SiMongodb />,    color: '#c9a84c', pos: 'pos-bot-l', label: 'MongoDB'    },
+  { icon: <SiTypescript />, color: '#c9a84c', pos: 'pos-bot-r', label: 'TypeScript' },
 ]
 
 const Skills: React.FC = () => {

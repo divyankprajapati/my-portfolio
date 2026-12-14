@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
 
 .hero-glow { padding-block: var(--section-spacing); }
 
@@ -21,7 +21,7 @@
   left: 0;
   width: 0;
   height: 1px;
-  background: #8b5cf6;
+  background: #c9a84c;
   transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -36,7 +36,7 @@
   transition: color 0.25s ease;
 }
 .nav-link:hover,
-.nav-link.is-active { color: #a78bfa; }
+.nav-link.is-active { color: #e0c46f; }
 .nav-link:hover::after,
 .nav-link.is-active::after {
   width: 100%;
@@ -54,7 +54,7 @@
   color: #ffffff;
 }
 
-.hero-name-accent { color: #8b5cf6; }
+.hero-name-accent { color: #c9a84c; }
 
 /* Hero description */
 .hero-desc {
@@ -68,7 +68,7 @@
   margin-right: auto;
 }
 
-.hero-desc-accent { color: #a78bfa; font-weight: 400; }
+.hero-desc-accent { color: #e0c46f; font-weight: 400; }
 
 /* â”€â”€ Responsive layout classes â”€â”€ */
 
@@ -91,10 +91,10 @@
 }
 .hero-brand:hover { opacity: 0.88; transform: translateY(-1px); }
 .hero-brand img { display: block; width: 230px; height: auto; }
-.hero-brand-mark { color: #8b5cf6; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.12em; }
+.hero-brand-mark { color: #c9a84c; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.12em; }
 .hero-nav-links { display: flex; gap: clamp(16px, 2.5vw, 36px); list-style: none; margin: 0; padding: 0; }
-.hero-resume-btn { display: inline-flex; min-height: 42px; align-items: center; gap: 7px; padding: 8px 20px; border: 1px solid rgba(139,92,246,.75); border-radius: 999px; background: rgba(139,92,246,.08); color: #fff; font-size: .84rem; font-weight: 500; letter-spacing: .02em; text-decoration: none; white-space: nowrap; transition: background 180ms ease, border-color 180ms ease; }
-.hero-resume-btn:hover { background: #8b5cf6; border-color: #a78bfa; }
+.hero-resume-btn { display: inline-flex; min-height: 42px; align-items: center; gap: 7px; padding: 8px 20px; border: 1px solid rgba(201,168,76,.75); border-radius: 999px; background: rgba(201,168,76,.08); color: #fff; font-size: .84rem; font-weight: 500; letter-spacing: .02em; text-decoration: none; white-space: nowrap; transition: background 180ms ease, border-color 180ms ease; }
+.hero-resume-btn:hover { background: #c9a84c; border-color: #e0c46f; }
 
 /* Side decorative elements â€” hide below 1024px */
 .hero-side { display: block; }
