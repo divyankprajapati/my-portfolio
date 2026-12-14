@@ -111,9 +111,6 @@ const About: React.FC = () => {
 
   return (
     <section id="about" ref={sectionRef} className="about-section" aria-labelledby="about-heading">
-      <div className="about-glow about-glow-top" aria-hidden="true" />
-      <div className="about-glow about-glow-bottom" aria-hidden="true" />
-
       <div className="about-layout">
         <div className="about-profile">
           <p className="about-label">About Me</p>

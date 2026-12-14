@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
 import {
   SiReact, SiNextdotjs, SiHtml5, SiCss, SiTailwindcss,
@@ -98,11 +98,6 @@ const ORBIT_ICONS = [
 const Skills: React.FC = () => {
   return (
     <section id="skills" className="skills-section">
-
-      <div className="skills-corner-tl" />
-      <div className="skills-corner-br" />
-      <div className="skills-dots skills-dots-tr" />
-      <div className="skills-dots skills-dots-bl" />
 
       {/* â”€â”€ Header â”€â”€ */}
       <div className="skills-header">

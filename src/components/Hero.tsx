@@ -36,13 +36,13 @@ const Hero: React.FC = () => {
       id="home"
       className="hero-glow"
       style={{
-        position: 'relative', width: '100%', height: '100vh',
-        overflow: 'hidden', background: '#0a0a0a',
+        position: 'relative', width: '100%', minHeight: '100svh',
+        overflow: 'hidden', paddingBlock: 'clamp(5rem, 10vw, 8rem)',
         color: '#ffffff', fontFamily: "'Inter', sans-serif",
       }}
     >
 
-      {/* ── Navbar ── */}
+      {/* â”€â”€ Navbar â”€â”€ */}
       <motion.nav
         className="hero-nav"
         initial={{ opacity: 0, y: -20 }}
@@ -50,6 +50,7 @@ const Hero: React.FC = () => {
         transition={{ duration: 0.7, ease: 'easeOut' }}
       >
         <a className="hero-brand" href="#home" aria-label="Divyank Prajapati home">
+          <span className="hero-brand-mark" aria-hidden="true">&lt;/&gt;</span>
           <img src={wordmark} alt="Divyank Prajapati, Full Stack Developer" />
         </a>
 
@@ -75,15 +76,7 @@ const Hero: React.FC = () => {
           transition={{ duration: 0.5, delay: 0.5 }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
-          style={{
-            color: '#ffffff', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500,
-            border: '1px solid rgba(255,255,255,0.7)', borderRadius: '50px', padding: '8px 22px',
-            display: 'inline-flex', alignItems: 'center', gap: '7px',
-            background: 'transparent', whiteSpace: 'nowrap', letterSpacing: '0.03em',
-            transition: 'background 0.2s, color 0.2s, border-color 0.2s',
-          }}
-          onMouseEnter={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.color = '#000000'; e.currentTarget.style.borderColor = '#ffffff' }}
-          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.7)' }}
+          className="hero-resume-btn"
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 5v14M5 12l7 7 7-7" />
@@ -92,9 +85,9 @@ const Hero: React.FC = () => {
         </motion.a>
       </motion.nav>
 
-      {/* ════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DESKTOP layout (hidden on mobile)
-          ════════════════════════════════ */}
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="hero-desktop-only">
 
         {/* Top left: role */}
@@ -131,7 +124,7 @@ const Hero: React.FC = () => {
         <motion.div className="hero-side" {...fadeUp(0.9)}
           style={{ position: 'absolute', left: '48px', top: '50%', zIndex: 5, display: 'flex', flexDirection: 'column', gap: '2px' }}
         >
-          <span style={{ color: '#c9a84c', fontSize: '1rem', marginBottom: '8px', display: 'block' }}>✦</span>
+          <span style={{ color: '#c9a84c', fontSize: '1rem', marginBottom: '8px', display: 'block' }}>âœ¦</span>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>Mehsana, Gujarat</p>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>India</p>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>+91 9016747804</p>
@@ -160,23 +153,23 @@ const Hero: React.FC = () => {
               style={{ color: '#ffffff', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 400, border: '1px solid #ffffff', borderRadius: '50px', padding: '12px 28px', background: 'transparent', transition: 'background 0.2s, color 0.2s', whiteSpace: 'nowrap' }}
               onMouseEnter={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.color = '#000000' }}
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#ffffff' }}
-            >Explore My Work →</motion.a>
+            >Explore My Work â†’</motion.a>
             <motion.a href="#contact" whileHover={{ x: 4 }}
               style={{ color: '#cccccc', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 400, borderBottom: '1px solid #555555', paddingBottom: '2px', transition: 'color 0.2s, border-color 0.2s', whiteSpace: 'nowrap' }}
               onMouseEnter={e => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.borderBottomColor = '#ffffff' }}
               onMouseLeave={e => { e.currentTarget.style.color = '#cccccc'; e.currentTarget.style.borderBottomColor = '#555555' }}
-            >✉ Contact Me</motion.a>
+            >âœ‰ Contact Me</motion.a>
           </motion.div>
         </div>
 
       </div>{/* end hero-desktop-only */}
 
-      {/* ════════════════════════════════
-          MOBILE layout (shown ≤600px)
-          ════════════════════════════════ */}
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+          MOBILE layout (shown â‰¤600px)
+          â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="hero-mobile-wrap">
 
-        {/* Photo — mask fades bottom via CSS */}
+        {/* Photo â€” mask fades bottom via CSS */}
         <motion.div
           className="hero-mobile-photo"
           initial={{ opacity: 0 }}
@@ -186,7 +179,7 @@ const Hero: React.FC = () => {
           <img src={profileImg} alt="Divyank Prajapati" />
         </motion.div>
 
-        {/* Content — overlaps photo bottom slightly */}
+        {/* Content â€” overlaps photo bottom slightly */}
         <div className="hero-mobile-content">
           <motion.h1 className="hero-name"
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
@@ -205,21 +198,12 @@ const Hero: React.FC = () => {
           </motion.p>
 
           <motion.div className="hero-mobile-btns" {...fadeUp(0.65)}>
-            <a href="#projects" className="hero-mobile-btn-primary">Explore My Work →</a>
+            <a href="#projects" className="hero-mobile-btn-primary">Explore My Work â†’</a>
             <a href="#contact" className="hero-mobile-btn-secondary">Contact Me</a>
           </motion.div>
         </div>
 
       </div>{/* end hero-mobile-wrap */}
-
-      {/* ── Bottom bar (both layouts) ── */}
-      <motion.div className="hero-bottom-bar" {...fadeIn(1.0)}>
-        <div className="hero-bottom-skills">
-          <span style={{ display: 'inline-block', width: '3px', height: '24px', background: '#c9a84c', flexShrink: 0 }} />
-          <span>React.js | Node.js | Express.js | MongoDB | REST APIs | AI Agents</span>
-        </div>
-        <span className="hero-bottom-copy">© 2025 Divyank Prajapati. All rights reserved.</span>
-      </motion.div>
 
     </section>
   )

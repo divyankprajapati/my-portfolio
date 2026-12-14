@@ -1,53 +1,23 @@
-﻿/* â”€â”€ Skills Section â”€â”€ */
+/* â”€â”€ Skills Section â”€â”€ */
 .skills-section {
   position: relative;
   width: 100%;
-  height: 100vh;
-  background: #0a0a0a;
   color: #ffffff;
   font-family: 'Inter', sans-serif;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0;
+  padding-block: var(--section-spacing);
   box-sizing: border-box;
 }
 
-/* â”€â”€ Corner decorations â”€â”€ */
-.skills-corner-tl {
-  position: absolute;
-  top: -100px; left: -100px;
-  width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.skills-corner-br {
-  position: absolute;
-  bottom: -100px; right: -100px;
-  width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-/* â”€â”€ Dot grids â”€â”€ */
-.skills-dots {
-  position: absolute;
-  width: 110px; height: 140px;
-  background-image: radial-gradient(circle, rgba(201,168,76,0.25) 1px, transparent 1px);
-  background-size: 14px 14px;
-  pointer-events: none;
-}
-.skills-dots-tr { top: 24px; right: 24px; }
-.skills-dots-bl { bottom: 80px; left: 24px; }
-
 /* â”€â”€ Header â”€â”€ */
 .skills-header {
+  width: min(100%, var(--content-max-width));
+  margin-inline: auto;
   text-align: center;
   margin-bottom: 28px;
-  padding: 0 24px;
+  padding-inline: var(--page-gutter);
 }
 
 .skills-label {
@@ -95,8 +65,8 @@
   grid-template-columns: 340px 1fr;
   gap: 48px;
   align-items: center;
-  padding: 0 72px;
-  max-width: 1200px;
+  padding: 0 var(--page-gutter);
+  max-width: var(--content-max-width);
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -149,7 +119,6 @@
   font-size: 1.3rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  box-shadow: 0 0 40px rgba(201,168,76,0.12);
 }
 
 /* orbit icon badges */
@@ -163,11 +132,10 @@
   align-items: center;
   justify-content: center;
   font-size: 1.6rem;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  transition: border-color 0.25s;
 }
 .skills-orbit-icon:hover {
   border-color: rgba(201,168,76,0.5);
-  box-shadow: 0 0 18px rgba(201,168,76,0.15);
 }
 
 /* positions: top, right, bottom-left, bottom-right */
@@ -183,7 +151,6 @@
   width: 7px; height: 7px;
   background: #c9a84c;
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(201,168,76,0.6);
 }
 .skills-orbit-dot.d1 { top: 38%;  left: 2px; }
 .skills-orbit-dot.d2 { top: 10%;  right: 28%; }
@@ -296,13 +263,12 @@
 
 /* â”€â”€ Responsive â”€â”€ */
 @media (max-width: 1024px) {
-  .skills-section { height: auto; min-height: 100vh; padding: 60px 0; }
-  .skills-body { grid-template-columns: 1fr; padding: 0 40px; gap: 32px; }
+  .skills-body { grid-template-columns: 1fr; padding: 0 var(--page-gutter); gap: 32px; }
   .skills-orbit-wrap { flex-direction: row; justify-content: center; }
 }
 
 @media (max-width: 768px) {
-  .skills-body { padding: 0 20px; }
+  .skills-body { padding: 0 var(--page-gutter); }
   .skills-cards { grid-template-columns: 1fr; }
   .skills-orbit-wrap { flex-direction: column; }
   .skills-heading { font-size: clamp(2rem, 9vw, 3rem); }

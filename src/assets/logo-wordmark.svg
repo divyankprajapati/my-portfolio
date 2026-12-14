@@ -1,9 +1,9 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 92" width="330" height="92" role="img" aria-label="Divyank Prajapati, Full Stack Developer" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 92" width="330" height="92" role="img" aria-label="Divyank Prajapati, Full Stack Developer" xmlns:c2pa="http://c2pa.org/manifest">
   <title>Divyank Prajapati, Full Stack Developer</title>
   <defs>
     <linearGradient id="dp-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#c9a84c"/>
-      <stop offset="1" stop-color="#c9a84c"/>
+      <stop offset="1" stop-color="#8a6922"/>
     </linearGradient>
   </defs>
   <g font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic" font-size="38">
