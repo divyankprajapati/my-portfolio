@@ -90,7 +90,8 @@
   bottom: 0;
   left: 0;
   width: 0;
-  height: 1px;
+  height: 2.5px;
+  border-radius: 999px;
   background: var(--page-accent);
   transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -425,7 +426,7 @@
 .hero-contact-info {
   position: absolute;
   left: 48px;
-  bottom: 52px;
+  bottom: 108px;
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -531,7 +532,7 @@ a.hero-contact-item:hover {
   .hero-mobile-wrap {
     display: flex;
     position: absolute;
-    top: 64px; left: 0; right: 0; bottom: 40px;
+    top: 64px; left: 0; right: 0; bottom: 68px;
     flex-direction: column;
     align-items: center;
     overflow: visible;
@@ -661,5 +662,84 @@ a.hero-contact-item:hover {
     font-size: 0.82rem;
     line-height: 1.65;
     margin-bottom: 16px;
+  }
+}
+
+/* ── Auto-scrolling Skills Marquee at Hero Bottom ── */
+.hero-skills-marquee {
+  position: absolute;
+  left: var(--hero-frame-pad);
+  right: var(--hero-frame-pad);
+  bottom: 48px;
+  z-index: 7;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.hero-skills-track {
+  display: flex;
+  width: max-content;
+  animation: heroSkillsScroll 34s linear infinite;
+}
+
+.hero-skills-marquee:hover .hero-skills-track {
+  animation-play-state: paused;
+}
+
+.hero-skills-group {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
+}
+
+.hero-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0.82;
+  transition: opacity 180ms ease, color 180ms ease;
+}
+
+.hero-skill-chip:hover {
+  opacity: 1;
+  color: var(--text-primary);
+}
+
+.hero-skill-chip-icon {
+  color: inherit;
+  font-size: 1.08rem;
+  flex-shrink: 0;
+}
+
+@keyframes heroSkillsScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 600px) {
+  .hero-skills-marquee {
+    bottom: 28px;
+  }
+  .hero-skills-group {
+    gap: 28px;
+    padding-right: 28px;
+  }
+  .hero-skill-chip {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-skills-track {
+    animation: none;
   }
 }

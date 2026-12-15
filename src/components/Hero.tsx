@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Mail, MapPin, Moon, Phone, Sun } from 'lucide-react'
+import {
+  SiCss, SiDocker, SiExpress, SiFirebase, SiGit, SiGithub,
+  SiHtml5, SiLinux, SiMongodb, SiMysql, SiNextdotjs,
+  SiNodedotjs, SiPython, SiReact, SiTailwindcss, SiTypescript,
+} from 'react-icons/si'
+import { FaJava } from 'react-icons/fa'
 import type { ThemeMode } from '../App'
 import HeroName from './HeroName'
 import './Hero.css'
@@ -23,6 +29,26 @@ const fadeIn = (delay: number) => ({
 })
 
 const NAV_ITEMS = ['Home', 'About', 'Skills', 'Experience']
+
+const HERO_SKILLS = [
+  { label: 'React.js', icon: SiReact },
+  { label: 'Next.js', icon: SiNextdotjs },
+  { label: 'TypeScript', icon: SiTypescript },
+  { label: 'Node.js', icon: SiNodedotjs },
+  { label: 'Express.js', icon: SiExpress },
+  { label: 'MongoDB', icon: SiMongodb },
+  { label: 'Tailwind CSS', icon: SiTailwindcss },
+  { label: 'Python', icon: SiPython },
+  { label: 'Java', icon: FaJava },
+  { label: 'MySQL', icon: SiMysql },
+  { label: 'Firebase', icon: SiFirebase },
+  { label: 'Docker', icon: SiDocker },
+  { label: 'Git', icon: SiGit },
+  { label: 'GitHub', icon: SiGithub },
+  { label: 'HTML5', icon: SiHtml5 },
+  { label: 'CSS3', icon: SiCss },
+  { label: 'Linux', icon: SiLinux },
+]
 
 const Hero: React.FC<HeroProps> = ({ theme, onToggleTheme }) => {
   const [activeSection, setActiveSection] = useState('home')
@@ -284,6 +310,25 @@ const Hero: React.FC<HeroProps> = ({ theme, onToggleTheme }) => {
         </div>
 
       </div>{/* end hero-mobile-wrap */}
+
+      {/* ── Auto-scrolling Skills Marquee ── */}
+      <div className="hero-skills-marquee" aria-label="Technical skills">
+        <div className="hero-skills-track">
+          {[0, 1].map(loopIdx => (
+            <div key={loopIdx} className="hero-skills-group" aria-hidden={loopIdx === 1}>
+              {HERO_SKILLS.map(skill => {
+                const Icon = skill.icon
+                return (
+                  <span key={`${loopIdx}-${skill.label}`} className="hero-skill-chip">
+                    <Icon className="hero-skill-chip-icon" aria-hidden="true" />
+                    <span>{skill.label}</span>
+                  </span>
+                )
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
 
     </section>
   )

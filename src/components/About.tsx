@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
+import { motion } from 'framer-motion'
 import {
   Briefcase,
   Code2,
@@ -16,133 +17,178 @@ const DETAILS = [
   { label: 'Education', value: 'B.E. Computer · 7.74 CGPA', icon: GraduationCap },
   {
     label: 'Specialty',
-    value: 'MERN Stack (React.js, Node.js, Express.js, MongoDB), REST APIs, AI Agents and Prompt Engineering, testing and performance optimization',
+    value: 'MERN Stack, REST APIs, AI Agents & Prompt Engineering',
     icon: Sparkles,
   },
 ]
 
-const TIMELINE_ITEMS = [
+const ARCHIVE_CARDS = [
   {
-    title: <><span>What I </span><em>do</em></>,
+    num: '01',
+    tag: 'WHAT I DO',
+    title: 'Modern Web Applications',
     text: 'I build modern, responsive and user-friendly web applications using React, Next.js, Node.js and more.',
+    linkLabel: 'View skills',
+    href: '#skills',
     icon: Code2,
   },
   {
-    title: <><span>My career </span><em>goals</em></>,
-    text: 'To become a highly skilled Full Stack Developer, contribute to impactful projects and grow into a technical leader while helping the community through knowledge sharing and innovation.',
+    num: '02',
+    tag: 'CAREER GOALS',
+    title: 'Engineering & Leadership',
+    text: 'To become a highly skilled Full Stack Developer, contribute to impactful projects and grow into a technical leader.',
+    linkLabel: 'See experience',
+    href: '#experience',
     icon: Target,
+  },
+  {
+    num: '03',
+    tag: 'SPECIALTY',
+    title: 'MERN, APIs & AI Agents',
+    text: 'Experienced in REST APIs, AI Agents, Prompt Engineering, testing and performance optimization.',
+    linkLabel: 'Explore work',
+    href: '#skills',
+    icon: Sparkles,
   },
 ]
 
-type Detail = (typeof DETAILS)[number]
-
-const DetailRow: React.FC<{ detail: Detail }> = ({ detail }) => {
-  const Icon = detail.icon
-
-  return (
-    <div className="about-detail-row">
-      <dt className="about-detail-label">
-        <Icon aria-hidden="true" />
-        <span>{detail.label}</span>
-      </dt>
-      <dd className="about-detail-value">{detail.value}</dd>
-    </div>
-  )
-}
-
-type TimelineItemData = (typeof TIMELINE_ITEMS)[number]
-
-const TimelineItem: React.FC<{ item: TimelineItemData; index: number }> = ({ item, index }) => {
-  const Icon = item.icon
-
-  return (
-    <article className="about-timeline-item" style={{ transitionDelay: `${index * 140}ms` }}>
-      <span className="about-timeline-dot" aria-hidden="true" />
-      <div className="about-timeline-card">
-        <div className="about-timeline-icon"><Icon aria-hidden="true" /></div>
-        <div className="about-timeline-copy">
-          <h3 className="about-timeline-title">{item.title}</h3>
-          <p>{item.text}</p>
-        </div>
-      </div>
-    </article>
-  )
-}
-
 const About: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null)
-  const timelineRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    const items = timelineRef.current?.querySelectorAll<HTMLElement>('.about-timeline-item')
-    if (!section || !items) return
-
-    if (!('IntersectionObserver' in window)) {
-      section.classList.add('is-visible')
-      items.forEach(item => item.classList.add('is-visible'))
-      return
-    }
-
-    const lineObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        section.classList.add('is-visible')
-        lineObserver.disconnect()
-      }
-    }, { threshold: 0.12 })
-
-    const itemObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          itemObserver.unobserve(entry.target)
-        }
-      })
-    }, { threshold: 0.18 })
-
-    lineObserver.observe(section)
-    items.forEach(item => itemObserver.observe(item))
-
-    return () => {
-      lineObserver.disconnect()
-      itemObserver.disconnect()
-    }
-  }, [])
-
   return (
-    <section id="about" ref={sectionRef} className="about-section" aria-labelledby="about-heading">
-      <div className="about-layout">
-        <div className="about-profile">
-          <p className="about-label">About Me</p>
-          <h2 id="about-heading" className="about-heading">
-            About <em>Me</em>
-          </h2>
-          <p className="about-kicker">LET ME INTRODUCE MYSELF</p>
-          <p className="about-intro">
-            A passionate Full Stack Developer who loves turning ideas into scalable web applications.
-          </p>
+    <section id="about" className="about-section" aria-labelledby="about-heading">
+      <div className="about-container">
 
-          <dl className="about-details-card">
-            {DETAILS.map(detail => <DetailRow key={detail.label} detail={detail} />)}
-          </dl>
+        {/* ── Top Featured Developer Card ── */}
+        <motion.article
+          className="about-featured-card"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
 
-          <div className="about-socials" aria-label="Social profiles">
-            <a className="about-social-card" href="GITHUB_URL" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
-              <FaGithub aria-hidden="true" />
-              <span className="about-social-copy"><strong>GitHub</strong><small>github.com/your-username</small></span>
-            </a>
-            <a className="about-social-card" href="LINKEDIN_URL" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
-              <FaLinkedin aria-hidden="true" />
-              <span className="about-social-copy"><strong>LinkedIn</strong><small>linkedin.com/in/your-profile</small></span>
-            </a>
+          {/* Left: Framed Profile Snapshot Preview */}
+          <div className="about-snapshot">
+            <div className="about-snapshot-bar">
+              <div className="about-snapshot-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="about-snapshot-path">divyank.dev / profile</span>
+              <span className="about-snapshot-status">Available</span>
+            </div>
+
+            <div className="about-snapshot-body">
+              <div className="about-snapshot-metrics">
+                <div className="about-metric">
+                  <span className="about-metric-label">DEGREE</span>
+                  <strong className="about-metric-value">7.74 CGPA</strong>
+                  <small>B.E. Computer</small>
+                </div>
+                <div className="about-metric is-accent">
+                  <span className="about-metric-label">CURRENTLY AT</span>
+                  <strong className="about-metric-value">Limbani Software</strong>
+                  <small>Full Stack Developer</small>
+                </div>
+              </div>
+
+              <dl className="about-snapshot-list">
+                {DETAILS.map(detail => {
+                  const Icon = detail.icon
+                  return (
+                    <div key={detail.label} className="about-snapshot-row">
+                      <dt>
+                        <Icon size={14} aria-hidden="true" />
+                        <span>{detail.label}</span>
+                      </dt>
+                      <dd>{detail.value}</dd>
+                    </div>
+                  )
+                })}
+              </dl>
+            </div>
           </div>
+
+          {/* Right: Editorial Intro Copy */}
+          <div className="about-featured-copy">
+            <p className="about-eyebrow">LET ME INTRODUCE MYSELF</p>
+            <h2 id="about-heading" className="about-title">
+              About Me &amp; What I Build
+            </h2>
+            <p className="about-italic-lead">
+              Turning ideas into fast, scalable web applications.
+            </p>
+            <p className="about-body-text">
+              A passionate Full Stack Developer building modern products with React.js,
+              Node.js, Express.js and MongoDB—focused on clean architecture, REST APIs,
+              AI Agents and performance optimization.
+            </p>
+
+            <div className="about-featured-links">
+              <a className="about-text-link" href="#skills">
+                Explore skills <span aria-hidden="true">→</span>
+              </a>
+              <div className="about-social-pills" aria-label="Social profiles">
+                <a
+                  className="about-social-pill bracket-hover"
+                  href="https://github.com/divyankprajapati"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile (opens in a new tab)"
+                >
+                  <FaGithub aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  className="about-social-pill bracket-hover"
+                  href="https://www.linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile (opens in a new tab)"
+                >
+                  <FaLinkedin aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </motion.article>
+
+        {/* ── Divider Heading ── */}
+        <div className="about-archive-header">
+          <span className="about-archive-label">HIGHLIGHTS &amp; GOALS</span>
+          <span className="about-archive-line" aria-hidden="true" />
         </div>
 
-        <div className="about-timeline-track" aria-hidden="true"><span /></div>
-
-        <div className="about-timeline" ref={timelineRef} aria-label="About and career goals">
-          {TIMELINE_ITEMS.map((item, index) => <TimelineItem key={index} item={item} index={index} />)}
+        {/* ── 3-Column Engineering Cards ── */}
+        <div className="about-archive-grid">
+          {ARCHIVE_CARDS.map((card, i) => {
+            const Icon = card.icon
+            return (
+              <motion.article
+                key={card.num}
+                className="about-archive-card"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="about-archive-meta">
+                  <span className="about-archive-num">{card.num} · {card.tag}</span>
+                  <span className="about-archive-icon-badge" aria-hidden="true">
+                    <Icon size={15} />
+                  </span>
+                </div>
+                <h3 className="about-archive-title">{card.title}</h3>
+                <p className="about-archive-text">{card.text}</p>
+                <a className="about-text-link" href={card.href}>
+                  {card.linkLabel} <span aria-hidden="true">→</span>
+                </a>
+              </motion.article>
+            )
+          })}
         </div>
+
       </div>
     </section>
   )
