@@ -1,13 +1,21 @@
-import React, { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import React from 'react'
+import { motion } from 'framer-motion'
 import { Mail, MapPin, Moon, Phone, Sun } from 'lucide-react'
+import {
+  SiCss, SiDocker, SiExpress, SiFirebase, SiGit, SiGithub,
+  SiHtml5, SiLinux, SiMongodb, SiMysql, SiNextdotjs,
+  SiNodedotjs, SiPython, SiReact, SiTailwindcss, SiTypescript,
+} from 'react-icons/si'
+import { FaJava } from 'react-icons/fa'
 import type { ThemeMode } from '../App'
 import HeroName from './HeroName'
 import './Hero.css'
 
 interface HeroProps {
   theme: ThemeMode
+  menuOpen: boolean
   onToggleTheme: () => void
+  onOpenMenu: () => void
 }
 
 const fadeUp = (delay: number) => ({
@@ -22,21 +30,32 @@ const fadeIn = (delay: number) => ({
   transition: { duration: 0.8, delay, ease: 'easeOut' as const },
 })
 
-const NAV_ITEMS = ['Home', 'About', 'Skills', 'Experience']
+const HERO_SKILLS = [
+  { label: 'React.js', icon: SiReact },
+  { label: 'Next.js', icon: SiNextdotjs },
+  { label: 'TypeScript', icon: SiTypescript },
+  { label: 'Node.js', icon: SiNodedotjs },
+  { label: 'Express.js', icon: SiExpress },
+  { label: 'MongoDB', icon: SiMongodb },
+  { label: 'Tailwind CSS', icon: SiTailwindcss },
+  { label: 'Python', icon: SiPython },
+  { label: 'Java', icon: FaJava },
+  { label: 'MySQL', icon: SiMysql },
+  { label: 'Firebase', icon: SiFirebase },
+  { label: 'Docker', icon: SiDocker },
+  { label: 'Git', icon: SiGit },
+  { label: 'GitHub', icon: SiGithub },
+  { label: 'HTML5', icon: SiHtml5 },
+  { label: 'CSS3', icon: SiCss },
+  { label: 'Linux', icon: SiLinux },
+]
 
-const Hero: React.FC<HeroProps> = ({ theme, onToggleTheme }) => {
-  const [activeSection, setActiveSection] = useState('home')
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const sections = NAV_ITEMS.map(item => document.getElementById(item.toLowerCase())).filter((section): section is HTMLElement => section !== null)
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-      if (visible) setActiveSection(visible.target.id)
-    }, { threshold: [0.25, 0.5, 0.75] })
-    sections.forEach(section => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
+const Hero: React.FC<HeroProps> = ({
+  theme,
+  menuOpen,
+  onToggleTheme,
+  onOpenMenu,
+}) => {
 
   return (
     <section
@@ -87,20 +106,6 @@ const Hero: React.FC<HeroProps> = ({ theme, onToggleTheme }) => {
             <path d="M0,0 H54 V44 C30,44 24,0 0,0 Z" fill="var(--hero-frame-bg)" />
           </svg>
           <div className="hero-nav-right">
-            <ul className="hero-nav-links">
-              {NAV_ITEMS.map((item, i) => (
-                <motion.li key={item} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 + i * 0.07 }}>
-                  <a
-                    href={`#${item.toLowerCase()}`}
-                    className={`nav-link${activeSection === item.toLowerCase() ? ' is-active' : ''}`}
-                    aria-current={activeSection === item.toLowerCase() ? 'location' : undefined}
-                  >
-                    {item}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-
             <button
               type="button"
               className="hero-theme-btn bracket-hover"
@@ -130,67 +135,29 @@ const Hero: React.FC<HeroProps> = ({ theme, onToggleTheme }) => {
 
           <button
             type="button"
-            className={`hero-menu-toggle bracket-hover${mobileMenuOpen ? ' is-open' : ''}`}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen(prev => !prev)}
+            className="hero-menu-trigger bracket-hover"
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            onClick={onOpenMenu}
           >
-            <span />
-            <span />
-            <span />
+            <span>Menu</span>
+            <svg
+              className="hero-menu-trigger-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <line className="hero-menu-line-top" x1="2" y1="5.5" x2="14" y2="5.5" />
+              <line className="hero-menu-line-bottom" x1="5" y1="10.5" x2="14" y2="10.5" />
+            </svg>
           </button>
         </div>
       </motion.nav>
-
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            className="hero-mobile-menu"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ul className="hero-mobile-menu-links">
-              {NAV_ITEMS.map(item => (
-                <li key={item}>
-                  <a
-                    href={`#${item.toLowerCase()}`}
-                    className={`nav-link${activeSection === item.toLowerCase() ? ' is-active' : ''}`}
-                    aria-current={activeSection === item.toLowerCase() ? 'location' : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="hero-mobile-menu-actions">
-              <a
-                href="/Divyank_Prajapati_Resume.pdf"
-                download
-                className="hero-resume-btn bracket-hover"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span>Resume</span>
-                <span className="techix-btn-circle" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M7 17 17 7M7 7h10v10" />
-                  </svg>
-                </span>
-              </a>
-              <button
-                type="button"
-                className="hero-theme-btn bracket-hover"
-                onClick={onToggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DESKTOP layout (hidden on mobile)
@@ -284,6 +251,25 @@ const Hero: React.FC<HeroProps> = ({ theme, onToggleTheme }) => {
         </div>
 
       </div>{/* end hero-mobile-wrap */}
+
+      {/* ── Auto-scrolling Skills Marquee ── */}
+      <div className="hero-skills-marquee" aria-label="Technical skills">
+        <div className="hero-skills-track">
+          {[0, 1].map(loopIdx => (
+            <div key={loopIdx} className="hero-skills-group" aria-hidden={loopIdx === 1}>
+              {HERO_SKILLS.map(skill => {
+                const Icon = skill.icon
+                return (
+                  <span key={`${loopIdx}-${skill.label}`} className="hero-skill-chip">
+                    <Icon className="hero-skill-chip-icon" aria-hidden="true" />
+                    <span>{skill.label}</span>
+                  </span>
+                )
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
 
     </section>
   )

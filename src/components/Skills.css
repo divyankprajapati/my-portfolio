@@ -7,16 +7,16 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: var(--section-spacing);
+  padding-block: clamp(2.25rem, 4vw, 3.5rem) var(--section-spacing);
   box-sizing: border-box;
 }
 
-/* â”€â”€ Header â”€â”€ */
+/* ── Header ── */
 .skills-header {
   width: min(100%, var(--content-max-width));
   margin-inline: auto;
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 12px;
   padding-inline: var(--page-gutter);
 }
 
@@ -63,8 +63,8 @@
 .skills-arc-stage {
   position: relative;
   width: min(100%, 1040px);
-  height: 410px;
-  margin: 0 auto 40px;
+  height: 365px;
+  margin: 0 auto 28px;
   padding-inline: var(--page-gutter);
   overflow: hidden;
 }
@@ -73,12 +73,12 @@
   position: relative;
   width: 100%;
   height: 100%;
-  padding-top: 44px;
+  padding-top: 16px;
 }
 
 .skills-arc-card {
   position: absolute;
-  top: 44px;
+  top: 16px;
   left: 50%;
   width: 78px;
   height: 78px;
@@ -272,7 +272,7 @@
 /* â”€â”€ Tech icons row â”€â”€ */
 .skills-tech-row {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -281,7 +281,7 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  min-width: 52px;
+  min-width: 48px;
   padding: 6px;
   border-radius: 10px;
   transition: background 200ms ease, transform 200ms ease;

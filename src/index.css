@@ -95,10 +95,10 @@ html {
 
 body { min-height: 100vh; background: var(--page-background); }
 #root { background: transparent; }
-section[id] { scroll-margin-top: 84px; }
+section[id] { scroll-margin-top: 64px; }
 
 @media (max-width: 600px) {
-  section[id] { scroll-margin-top: 64px; }
+  section[id] { scroll-margin-top: 52px; }
 }
 
 .site-footer {
