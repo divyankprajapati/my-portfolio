@@ -23,18 +23,19 @@
 .skills-label {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  gap: 20px;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  letter-spacing: 0.16em;
   font-style: italic;
   font-family: 'Playfair Display', serif;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 .skills-label-white { color: var(--text-primary); }
 .skills-label-gold  { color: var(--page-accent); }
 .skills-label-line {
   display: inline-block;
-  width: 40px; height: 1px;
+  width: clamp(48px, 6vw, 76px);
+  height: 1.5px;
   background: var(--page-accent);
 }
 
