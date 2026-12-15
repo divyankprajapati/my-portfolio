@@ -5,8 +5,11 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Experience from './components/Experience'
 import Skills from './components/Skills'
+import SideMenu from './components/SideMenu'
 
 export type ThemeMode = 'dark' | 'light'
+
+const SECTION_IDS = ['home', 'about', 'skills', 'experience']
 
 const getInitialTheme = (): ThemeMode => {
   if (typeof window === 'undefined') return 'dark'
@@ -16,22 +19,69 @@ const getInitialTheme = (): ThemeMode => {
 
 const App: React.FC = () => {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+  const [menuOriginY, setMenuOriginY] = useState('50vh')
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     window.localStorage.setItem('portfolio-theme', theme)
   }, [theme])
 
+  useEffect(() => {
+    const sections = SECTION_IDS
+      .map(id => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null)
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+      if (visible) setActiveSection(visible.target.id)
+    }, { threshold: [0.25, 0.5, 0.75] })
+    sections.forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
   const toggleTheme = () => setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
+
+  const openMenu = () => {
+    setMenuOriginY(`${window.scrollY + window.innerHeight * 0.5}px`)
+    setMenuOpen(true)
+  }
 
   return (
     <MotionConfig reducedMotion="user">
       <CustomCursor />
-      <Hero theme={theme} onToggleTheme={toggleTheme} />
-      <About />
-      <Skills />
-      <Experience />
-      <footer className="site-footer">&copy; 2025 Divyank Prajapati. All rights reserved.</footer>
+      <SideMenu
+        isOpen={menuOpen}
+        activeSection={activeSection}
+        theme={theme}
+        onClose={() => setMenuOpen(false)}
+        onToggleTheme={toggleTheme}
+      />
+      <div
+        className={`page-shell${menuOpen ? ' is-menu-open' : ''}`}
+        style={menuOpen ? { transformOrigin: `10% ${menuOriginY}` } : undefined}
+        onClick={menuOpen ? () => setMenuOpen(false) : undefined}
+      >
+        <Hero
+          theme={theme}
+          menuOpen={menuOpen}
+          onToggleTheme={toggleTheme}
+          onOpenMenu={openMenu}
+        />
+        <About />
+        <Skills />
+        <Experience />
+        <footer className="site-footer">&copy; 2025 Divyank Prajapati. All rights reserved.</footer>
+      </div>
     </MotionConfig>
   )
 }
