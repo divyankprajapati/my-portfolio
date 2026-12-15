@@ -1,5 +1,5 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React, { useEffect, useRef, useState } from 'react'
+import { motion, useAnimationFrame, useReducedMotion } from 'framer-motion'
 import {
   SiReact, SiNextdotjs, SiHtml5, SiCss, SiTailwindcss,
   SiNodedotjs, SiExpress, SiPython, SiMongodb, SiMysql,
@@ -8,6 +8,13 @@ import {
 import { FaJava } from 'react-icons/fa'
 import { VscCode } from 'react-icons/vsc'
 import './Skills.css'
+
+interface TechItem {
+  label: string
+  category: string
+  icon: React.ReactNode
+  color: string
+}
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 32 },
@@ -21,7 +28,7 @@ const fadeIn = (delay: number) => ({
   transition: { duration: 0.8, delay, ease: 'easeOut' as const },
 })
 
-/* â”€â”€ Skill cards â”€â”€ */
+/* ── Skill cards ── */
 const SKILL_CARDS = [
   {
     title: 'Frontend',
@@ -34,6 +41,7 @@ const SKILL_CARDS = [
     techs: [
       { label: 'React',        icon: <SiReact />,       color: '#c9a84c' },
       { label: 'Next.js',      icon: <SiNextdotjs />,   color: '#c9a84c' },
+      { label: 'TypeScript',   icon: <SiTypescript />,  color: '#c9a84c' },
       { label: 'HTML5',        icon: <SiHtml5 />,       color: '#c9a84c' },
       { label: 'CSS3',         icon: <SiCss />,         color: '#c9a84c' },
       { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#c9a84c' },
@@ -86,20 +94,68 @@ const SKILL_CARDS = [
   },
 ]
 
-/* â”€â”€ Orbit icons â”€â”€ */
-const ORBIT_ICONS = [
-  { icon: <SiReact />,      color: '#c9a84c', pos: 'pos-top',   label: 'React'      },
-  { icon: <SiTailwindcss />,color: '#c9a84c', pos: 'pos-right', label: 'Tailwind'   },
-  { icon: <SiNodedotjs />,  color: '#c9a84c', pos: 'pos-left',  label: 'Node.js'    },
-  { icon: <SiMongodb />,    color: '#c9a84c', pos: 'pos-bot-l', label: 'MongoDB'    },
-  { icon: <SiTypescript />, color: '#c9a84c', pos: 'pos-bot-r', label: 'TypeScript' },
-]
+const ARC_TECHS: TechItem[] = SKILL_CARDS.flatMap(card =>
+  card.techs.map(t => ({
+    label: t.label,
+    category: `${card.title} ${card.titleGold}`,
+    icon: t.icon,
+    color: t.color,
+  }))
+)
 
 const Skills: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion()
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+  const angleRef = useRef(0)
+  const speedRef = useRef(7) // deg/sec
+  const isHoveredRef = useRef(false)
+  const radiusRef = useRef(390)
+  const [activeTech, setActiveTech] = useState<TechItem | null>(null)
+
+  useEffect(() => {
+    const updateRadius = () => {
+      const w = stageRef.current?.clientWidth ?? window.innerWidth
+      if (w <= 560) radiusRef.current = 215
+      else if (w <= 820) radiusRef.current = 300
+      else radiusRef.current = 390
+    }
+    updateRadius()
+    window.addEventListener('resize', updateRadius)
+    return () => window.removeEventListener('resize', updateRadius)
+  }, [])
+
+  useAnimationFrame((_, delta) => {
+    const dt = Math.min(delta, 50) / 1000
+    const targetSpeed = prefersReducedMotion ? 0 : isHoveredRef.current ? 0 : 7
+    speedRef.current += (targetSpeed - speedRef.current) * 0.08
+    angleRef.current = (angleRef.current + speedRef.current * dt) % 360
+
+    const R = radiusRef.current
+    const total = ARC_TECHS.length
+    const step = 360 / total
+
+    for (let i = 0; i < total; i++) {
+      const el = cardRefs.current[i]
+      if (!el) continue
+      const deg = ((i * step + angleRef.current + 180) % 360) - 180
+      const rad = (deg * Math.PI) / 180
+      const x = R * Math.sin(rad)
+      const y = R - R * Math.cos(rad)
+
+      // Fade out smoothly along the lower sides of the arc
+      const absDeg = Math.abs(deg)
+      const opacity = absDeg > 82 ? Math.max(0, 1 - (absDeg - 82) / 18) : 1
+
+      el.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), ${y.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg)`
+      el.style.opacity = opacity.toFixed(3)
+      el.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none'
+    }
+  })
+
   return (
     <section id="skills" className="skills-section">
-
-      {/* â”€â”€ Header â”€â”€ */}
+      {/* ── Header ── */}
       <div className="skills-header">
         <motion.div className="skills-label" {...fadeIn(0.1)}>
           <span className="skills-label-line" />
@@ -107,66 +163,91 @@ const Skills: React.FC = () => {
           <span className="skills-label-gold">Skills</span>
           <span className="skills-label-line" />
         </motion.div>
-
-        <motion.h2 className="skills-heading" {...fadeUp(0.2)}>
-          <span className="skills-heading-white">My Skills </span>
-          <span className="skills-heading-gold">&amp; Expertise</span>
-        </motion.h2>
-
-        <motion.p className="skills-subtext" {...fadeUp(0.3)}>
-          I work with modern technologies to build fast, scalable and
-          user-friendly web applications.
-        </motion.p>
       </div>
 
-      {/* â”€â”€ Body â”€â”€ */}
-      <div className="skills-body">
-
-        {/* â”€â”€ Left: orbit wheel â”€â”€ */}
-        <motion.div className="skills-orbit-wrap" {...fadeIn(0.3)}>
-          <div className="skills-orbit">
-            <div className="skills-orbit-ring" />
-            <div className="skills-orbit-ring-inner" />
-            <div className="skills-orbit-dot d1" />
-            <div className="skills-orbit-dot d2" />
-            <div className="skills-orbit-center">&lt;/&gt;</div>
-
-            {ORBIT_ICONS.map((o, i) => (
-              <motion.div
-                key={o.label}
-                className={`skills-orbit-icon ${o.pos}`}
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
-                title={o.label}
+      {/* ── Galleryfolio Curved Arc Carousel + Center Focal Hub ── */}
+      <div
+        ref={stageRef}
+        className="skills-arc-stage"
+        onMouseLeave={() => {
+          isHoveredRef.current = false
+          setActiveTech(null)
+        }}
+      >
+        <div className="skills-arc-track" aria-label="Technology skills carousel">
+          {ARC_TECHS.map((tech, i) => {
+            const isSelected = activeTech?.label === tech.label
+            return (
+              <div
+                key={tech.label}
+                ref={el => { cardRefs.current[i] = el }}
+                className={`skills-arc-card${isSelected ? ' is-active' : ''}`}
+                onMouseEnter={() => {
+                  isHoveredRef.current = true
+                  setActiveTech(tech)
+                }}
+                title={`${tech.label} — ${tech.category}`}
               >
-                <span style={{ fontSize: '1.6rem', color: o.color, display: 'flex' }}>
-                  {o.icon}
+                <span className="skills-arc-card-icon" style={{ color: tech.color }}>
+                  {tech.icon}
                 </span>
-              </motion.div>
-            ))}
+                <span className="skills-arc-card-label">{tech.label}</span>
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="skills-arc-center">
+          <div className="skills-arc-badge" aria-hidden="true">
+            {activeTech ? (
+              <span className="skills-arc-badge-icon">{activeTech.icon}</span>
+            ) : (
+              <span>&lt;/&gt;</span>
+            )}
           </div>
+
+          <motion.h2 className="skills-heading" {...fadeUp(0.2)}>
+            {activeTech ? (
+              <>
+                <span className="skills-heading-white">{activeTech.label}</span>
+              </>
+            ) : (
+              <>
+                <span className="skills-heading-white">My Skills </span>
+                <span className="skills-heading-gold">&amp; Expertise</span>
+              </>
+            )}
+          </motion.h2>
+
+          <p className="skills-subtext">
+            {activeTech
+              ? activeTech.category
+              : 'I work with modern technologies to build fast, scalable and user-friendly web applications.'}
+          </p>
 
           <motion.a
             href="#projects"
             className="skills-btn bracket-hover"
-            {...fadeUp(0.6)}
+            {...fadeUp(0.45)}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
           >
-            Explore My Projects â†’
+            Explore My Projects →
           </motion.a>
-        </motion.div>
+        </div>
+      </div>
 
-        {/* â”€â”€ Right: 2Ã—2 cards â”€â”€ */}
+      {/* ── Category Breakdown Cards ── */}
+      <div className="skills-cards-wrap">
         <div className="skills-cards">
           {SKILL_CARDS.map((card, i) => (
             <motion.div
               key={card.title}
               className="skills-card"
               initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.1 + i * 0.08 }}
             >
               <div className="skills-card-header">
                 <span className="skills-card-icon">{card.cardIcon}</span>
@@ -178,7 +259,17 @@ const Skills: React.FC = () => {
               <div className="skills-card-divider" />
               <div className="skills-tech-row">
                 {card.techs.map(t => (
-                  <div key={t.label} className="skills-tech-item">
+                  <div
+                    key={t.label}
+                    className={`skills-tech-item${activeTech?.label === t.label ? ' is-highlighted' : ''}`}
+                    onMouseEnter={() => setActiveTech({
+                      label: t.label,
+                      category: `${card.title} ${card.titleGold}`,
+                      icon: t.icon,
+                      color: t.color,
+                    })}
+                    onMouseLeave={() => setActiveTech(null)}
+                  >
                     <div className="skills-tech-icon" style={{ color: t.color }}>
                       {t.icon}
                     </div>
@@ -189,11 +280,7 @@ const Skills: React.FC = () => {
             </motion.div>
           ))}
         </div>
-
       </div>
-
-
-
     </section>
   )
 }

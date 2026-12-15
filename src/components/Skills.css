@@ -59,101 +59,124 @@
   margin: 0 auto;
 }
 
-/* â”€â”€ Main layout â”€â”€ */
-.skills-body {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 48px;
-  align-items: center;
-  padding: 0 var(--page-gutter);
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-  width: 100%;
-  box-sizing: border-box;
+/* ── Galleryfolio Arc Carousel Stage ── */
+.skills-arc-stage {
+  position: relative;
+  width: min(100%, 1040px);
+  height: 410px;
+  margin: 0 auto 40px;
+  padding-inline: var(--page-gutter);
+  overflow: hidden;
 }
 
-/* â”€â”€ Orbit wheel â”€â”€ */
-.skills-orbit-wrap {
+.skills-arc-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding-top: 44px;
+}
+
+.skills-arc-card {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(17, 17, 20, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px;
+  will-change: transform, opacity;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  user-select: none;
 }
 
-.skills-orbit {
-  position: relative;
-  width: 240px;
-  height: 240px;
+.skills-arc-card:hover,
+.skills-arc-card.is-active {
+  border-color: rgba(201, 168, 76, 0.78);
+  background: linear-gradient(155deg, rgba(201, 168, 76, 0.18) 0%, rgba(20, 18, 14, 0.96) 100%);
+  box-shadow: 0 14px 32px rgba(201, 168, 76, 0.22);
+  z-index: 5;
 }
 
-/* outer dashed ring */
-.skills-orbit-ring {
+.skills-arc-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.skills-arc-card-label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: #d4d4d8;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skills-arc-center {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px dashed rgba(201,168,76,0.25);
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: min(460px, 86%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  z-index: 6;
+  pointer-events: auto;
 }
 
-/* inner ring */
-.skills-orbit-ring-inner {
-  position: absolute;
-  inset: 40px;
+.skills-arc-badge {
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  border: 1px dashed rgba(201,168,76,0.12);
-}
-
-/* center code badge */
-.skills-orbit-center {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100px; height: 100px;
-  background: radial-gradient(circle, #1a1a1a 0%, #0d0d0d 100%);
-  border: 1.5px solid rgba(201,168,76,0.4);
-  border-radius: 50%;
+  background: radial-gradient(circle, #1d1b17 0%, #0d0d10 100%);
+  border: 1.5px solid rgba(201, 168, 76, 0.55);
+  box-shadow: 0 0 24px rgba(201, 168, 76, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #c9a84c;
   font-family: 'Inter', monospace;
-  font-size: 1.3rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
-/* orbit icon badges */
-.skills-orbit-icon {
-  position: absolute;
-  width: 58px; height: 58px;
-  background: #111112;
-  border: 1.5px solid rgba(255,255,255,0.1);
-  border-radius: 14px;
+.skills-arc-badge-icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  transition: border-color 0.25s;
-}
-.skills-orbit-icon:hover {
-  border-color: rgba(201,168,76,0.5);
+  font-size: 1.45rem;
+  color: #e0c46f;
 }
 
-/* positions: top, right, bottom-left, bottom-right */
-.skills-orbit-icon.pos-top    { top: -10px;  left: 50%; transform: translateX(-50%); }
-.skills-orbit-icon.pos-right  { top: 50%;    right: -10px; transform: translateY(-50%); }
-.skills-orbit-icon.pos-left   { top: 50%;    left: -10px;  transform: translateY(-50%); }
-.skills-orbit-icon.pos-bot-l  { bottom: 0px; left: 20px; }
-.skills-orbit-icon.pos-bot-r  { bottom: 0px; right: 20px; }
-
-/* orbit dot accents */
-.skills-orbit-dot {
-  position: absolute;
-  width: 7px; height: 7px;
-  background: #c9a84c;
-  border-radius: 50%;
+.skills-arc-center .skills-heading {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
 }
-.skills-orbit-dot.d1 { top: 38%;  left: 2px; }
-.skills-orbit-dot.d2 { top: 10%;  right: 28%; }
+
+.skills-arc-center .skills-subtext {
+  font-size: 0.86rem;
+  max-width: 410px;
+  margin-bottom: 6px;
+}
+
+.skills-cards-wrap {
+  width: min(100%, var(--content-max-width));
+  margin: 0 auto;
+  padding-inline: var(--page-gutter);
+}
 
 /* â”€â”€ Explore button â”€â”€ */
 .skills-btn {
@@ -237,6 +260,13 @@
   align-items: center;
   gap: 8px;
   min-width: 52px;
+  padding: 6px;
+  border-radius: 10px;
+  transition: background 200ms ease, transform 200ms ease;
+}
+.skills-tech-item.is-highlighted {
+  background: rgba(201, 168, 76, 0.12);
+  transform: translateY(-2px);
 }
 
 .skills-tech-icon {
@@ -261,15 +291,26 @@
 }
 
 
-/* â”€â”€ Responsive â”€â”€ */
-@media (max-width: 1024px) {
-  .skills-body { grid-template-columns: 1fr; padding: 0 var(--page-gutter); gap: 32px; }
-  .skills-orbit-wrap { flex-direction: row; justify-content: center; }
+/* ── Responsive ── */
+@media (max-width: 820px) {
+  .skills-arc-stage { height: 350px; }
+  .skills-arc-card { width: 66px; height: 66px; border-radius: 14px; }
+  .skills-arc-card-icon { font-size: 1.35rem; }
+  .skills-arc-card-label { font-size: 0.56rem; }
 }
 
 @media (max-width: 768px) {
-  .skills-body { padding: 0 var(--page-gutter); }
   .skills-cards { grid-template-columns: 1fr; }
-  .skills-orbit-wrap { flex-direction: column; }
-  .skills-heading { font-size: clamp(2rem, 9vw, 3rem); }
+}
+
+@media (max-width: 560px) {
+  .skills-arc-stage { height: 315px; margin-bottom: 28px; }
+  .skills-arc-track { padding-top: 30px; }
+  .skills-arc-card { top: 30px; width: 54px; height: 54px; border-radius: 12px; gap: 3px; }
+  .skills-arc-card-icon { font-size: 1.15rem; }
+  .skills-arc-card-label { font-size: 0.5rem; }
+  .skills-arc-center { bottom: 6px; gap: 8px; }
+  .skills-arc-badge { width: 44px; height: 44px; font-size: 0.9rem; }
+  .skills-arc-center .skills-heading { font-size: clamp(1.5rem, 7.5vw, 2.2rem); }
+  .skills-arc-center .skills-subtext { font-size: 0.78rem; }
 }
