@@ -149,7 +149,7 @@ const Skills: React.FC = () => {
 
           <motion.a
             href="#projects"
-            className="skills-btn"
+            className="skills-btn bracket-hover"
             {...fadeUp(0.6)}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
