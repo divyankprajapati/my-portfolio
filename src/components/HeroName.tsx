@@ -55,12 +55,20 @@ const HeroName: React.FC<HeroNameProps> = ({
     let boxH = 0
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
     let fontSpec = ''
-    const firstPart = 'Divyank '
+    const firstPart = 'Divyank'
     const secondPart = 'Prajapati'
     let firstX = PAD
     let firstY = PAD
     let secondX = PAD
     let secondY = PAD
+
+    const getThemeColors = () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light'
+      return {
+        firstColor: isLight ? '#111114' : '#f5eee8',
+        secondColor: '#ff5a1f',
+      }
+    }
 
     // Cursor state relative to canvas (0..boxW + 2*PAD)
     let mouseX = -9999
@@ -112,9 +120,10 @@ const HeroName: React.FC<HeroNameProps> = ({
       secondX = PAD + (r2.left - rect.left)
       secondY = PAD + (r2.top - rect.top) + r2.height / 2
 
-      octx.fillStyle = '#ffffff'
+      const { firstColor, secondColor } = getThemeColors()
+      octx.fillStyle = firstColor
       octx.fillText(firstPart, firstX, firstY)
-      octx.fillStyle = '#c9a84c'
+      octx.fillStyle = secondColor
       octx.fillText(secondPart, secondX, secondY)
 
       const img = octx.getImageData(0, 0, totalW, totalH).data
@@ -149,13 +158,14 @@ const HeroName: React.FC<HeroNameProps> = ({
     }
 
     const drawCrispText = () => {
+      const { firstColor, secondColor } = getThemeColors()
       ctx.save()
       ctx.font = fontSpec
       ctx.textBaseline = 'middle'
       ctx.textAlign = 'left'
-      ctx.fillStyle = '#ffffff'
+      ctx.fillStyle = firstColor
       ctx.fillText(firstPart, firstX, firstY)
-      ctx.fillStyle = '#c9a84c'
+      ctx.fillStyle = secondColor
       ctx.fillText(secondPart, secondX, secondY)
       ctx.restore()
     }
@@ -281,6 +291,14 @@ const HeroName: React.FC<HeroNameProps> = ({
     })
     ro.observe(heading)
 
+    const themeObserver = new MutationObserver(() => {
+      buildParticles()
+    })
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+
     document.fonts.ready.then(() => {
       if (!disposed) {
         buildParticles()
@@ -292,6 +310,7 @@ const HeroName: React.FC<HeroNameProps> = ({
       disposed = true
       cancelAnimationFrame(rafId)
       ro.disconnect()
+      themeObserver.disconnect()
       window.removeEventListener('mousemove', onPointerMove)
       document.removeEventListener('mouseleave', onPointerLeave)
     }
@@ -306,9 +325,9 @@ const HeroName: React.FC<HeroNameProps> = ({
       transition={transition}
       style={{
         position: 'relative',
-        fontFamily: "'Playfair Display', serif",
-        fontWeight: 400,
-        fontStyle: 'italic',
+        fontFamily: "'Roboto Slab', serif",
+        fontWeight: 600,
+        fontStyle: 'normal',
         margin: '0 0 14px',
         color: canvasReady ? 'transparent' : undefined,
         userSelect: 'none',
@@ -319,8 +338,8 @@ const HeroName: React.FC<HeroNameProps> = ({
         className="hero-name-white"
         style={canvasReady ? { color: 'transparent' } : undefined}
       >
-        Divyank{' '}
-      </span>
+        Divyank
+      </span>{' '}
       <span
         ref={secondSpanRef}
         className="hero-name-accent"

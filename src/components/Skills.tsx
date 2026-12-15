@@ -39,12 +39,12 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'React',        icon: <SiReact />,       color: '#c9a84c' },
-      { label: 'Next.js',      icon: <SiNextdotjs />,   color: '#c9a84c' },
-      { label: 'TypeScript',   icon: <SiTypescript />,  color: '#c9a84c' },
-      { label: 'HTML5',        icon: <SiHtml5 />,       color: '#c9a84c' },
-      { label: 'CSS3',         icon: <SiCss />,         color: '#c9a84c' },
-      { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#c9a84c' },
+      { label: 'React',        icon: <SiReact />,       color: '#ff5a1f' },
+      { label: 'Next.js',      icon: <SiNextdotjs />,   color: '#ff5a1f' },
+      { label: 'TypeScript',   icon: <SiTypescript />,  color: '#ff5a1f' },
+      { label: 'HTML5',        icon: <SiHtml5 />,       color: '#ff5a1f' },
+      { label: 'CSS3',         icon: <SiCss />,         color: '#ff5a1f' },
+      { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#ff5a1f' },
     ],
   },
   {
@@ -56,10 +56,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'Node.js',    icon: <SiNodedotjs />, color: '#c9a84c' },
-      { label: 'Express.js', icon: <SiExpress />,   color: '#c9a84c' },
-      { label: 'Python',     icon: <SiPython />,    color: '#c9a84c' },
-      { label: 'Java',       icon: <FaJava />,      color: '#c9a84c' },
+      { label: 'Node.js',    icon: <SiNodedotjs />, color: '#ff5a1f' },
+      { label: 'Express.js', icon: <SiExpress />,   color: '#ff5a1f' },
+      { label: 'Python',     icon: <SiPython />,    color: '#ff5a1f' },
+      { label: 'Java',       icon: <FaJava />,      color: '#ff5a1f' },
     ],
   },
   {
@@ -71,10 +71,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'MongoDB',  icon: <SiMongodb />,  color: '#c9a84c' },
-      { label: 'MySQL',    icon: <SiMysql />,    color: '#c9a84c' },
-      { label: 'Firebase', icon: <SiFirebase />, color: '#c9a84c' },
-      { label: 'GitHub',   icon: <SiGithub />,   color: '#c9a84c' },
+      { label: 'MongoDB',  icon: <SiMongodb />,  color: '#ff5a1f' },
+      { label: 'MySQL',    icon: <SiMysql />,    color: '#ff5a1f' },
+      { label: 'Firebase', icon: <SiFirebase />, color: '#ff5a1f' },
+      { label: 'GitHub',   icon: <SiGithub />,   color: '#ff5a1f' },
     ],
   },
   {
@@ -86,10 +86,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'Git',     icon: <SiGit />,    color: '#c9a84c' },
-      { label: 'Docker',  icon: <SiDocker />, color: '#c9a84c' },
-      { label: 'VS Code', icon: <VscCode />,  color: '#c9a84c' },
-      { label: 'Linux',   icon: <SiLinux />,  color: '#c9a84c' },
+      { label: 'Git',     icon: <SiGit />,    color: '#ff5a1f' },
+      { label: 'Docker',  icon: <SiDocker />, color: '#ff5a1f' },
+      { label: 'VS Code', icon: <VscCode />,  color: '#ff5a1f' },
+      { label: 'Linux',   icon: <SiLinux />,  color: '#ff5a1f' },
     ],
   },
 ]
@@ -232,7 +232,8 @@ const Skills: React.FC = () => {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
           >
-            Explore My Projects →
+            <span>Explore My Projects</span>
+            <span className="techix-btn-circle" aria-hidden="true">→</span>
           </motion.a>
         </div>
       </div>

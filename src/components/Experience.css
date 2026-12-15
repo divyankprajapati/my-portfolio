@@ -1,10 +1,10 @@
 .experience-section {
-  --experience-accent: var(--page-accent, #c9a84c);
+  --experience-accent: var(--page-accent, #ff5a1f);
   position: relative;
   width: 100%;
   padding: var(--section-spacing, clamp(5rem, 10vw, 8rem)) var(--page-gutter, clamp(1.25rem, 4vw, 4.5rem));
   background: transparent;
-  color: #fff;
+  color: var(--text-primary);
   font-family: 'Inter', sans-serif;
 }
 
@@ -21,7 +21,7 @@
 .experience-header { margin: 0 0 36px; text-align: left; }
 .experience-eyebrow {
   margin: 0 0 14px;
-  color: #e0c46f;
+  color: var(--page-accent-light);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: .14em;
@@ -36,16 +36,16 @@
   line-height: 1.1;
 }
 .experience-heading em { color: var(--experience-accent); font-style: inherit; }
-.experience-subtitle { max-width: 370px; margin: 15px 0 0; color: #b4b2c2; font-size: 15px; line-height: 1.6; }
+.experience-subtitle { max-width: 370px; margin: 15px 0 0; color: var(--text-muted); font-size: 15px; line-height: 1.6; }
 .experience-detail-slot { min-height: 270px; }
 .experience-detail { padding-top: 8px; }
-.detail-caption { margin: 0 0 15px; color: #a7a5b2; font-size: 13px; }
-.detail-summary { margin: 0 0 18px; color: #f2f1f4; font-size: 15px; line-height: 1.7; }
+.detail-caption { margin: 0 0 15px; color: var(--text-muted); font-size: 13px; }
+.detail-summary { margin: 0 0 18px; color: var(--text-primary); font-size: 15px; line-height: 1.7; }
 .detail-bullets { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.detail-bullets li { position: relative; padding-left: 20px; color: #b4b2c2; font-size: 14px; line-height: 1.55; }
+.detail-bullets li { position: relative; padding-left: 20px; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
 .detail-bullets li::before { position: absolute; top: .68em; left: 0; width: 12px; height: 2px; background: var(--experience-accent); content: ''; }
 .experience-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 21px 0 0; padding: 0; list-style: none; }
-.experience-tags li { padding: 7px 11px; border: 1px solid rgba(224,196,111,.22); border-radius: 999px; background: rgba(201,168,76,.1); color: #e0c46f; font-size: 13px; line-height: 1.25; }
+.experience-tags li { padding: 7px 11px; border: 1px solid rgba(255,90,31,.28); border-radius: 999px; background: rgba(255,90,31,.1); color: var(--page-accent-light); font-size: 13px; line-height: 1.25; }
 
 .experience-right { position: relative; min-width: 0; padding: 10px 62px 24px 0; }
 .experience-tickets { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
@@ -65,11 +65,11 @@
   transition: border-color 550ms ease, grid-template-columns 650ms cubic-bezier(.22,.7,.2,1), clip-path 750ms cubic-bezier(.22,.7,.2,1);
 }
 .ticket-copy { display: flex; min-width: 0; flex-direction: column; justify-content: center; gap: 9px; padding: 20px 24px; overflow: visible; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.ticket-copy:focus-visible { position: relative; z-index: 3; outline: 2px solid #e0c46f; outline-offset: -4px; border-radius: 15px 0 0 15px; }
+.ticket-copy:focus-visible { position: relative; z-index: 3; outline: 2px solid #ff7a45; outline-offset: -4px; border-radius: 15px 0 0 15px; }
 .ticket-role { color: #b4b2c2; font-size: 14px; }
-.ticket-company { color: #fff; font-family: 'Inter', sans-serif; font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 500; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.ticket-company { color: #f5eee8; font-family: 'Inter', sans-serif; font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 500; letter-spacing: -.04em; overflow-wrap: anywhere; }
 .ticket-tech { color: #a7a5b2; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
-.ticket-perforation { position: absolute; z-index: 2; top: 0; right: calc(var(--stub-width) - 1px); bottom: 0; border-left: 2px dotted rgba(224,196,111,.6); pointer-events: none; }
+.ticket-perforation { position: absolute; z-index: 2; top: 0; right: calc(var(--stub-width) - 1px); bottom: 0; border-left: 2px dotted rgba(255,122,69,.6); pointer-events: none; }
 .ticket-stub {
   position: relative;
   display: flex;
@@ -80,25 +80,25 @@
   border: 0;
   border-radius: 0 15px 15px 0;
   background: #08080b;
-  color: #fff;
+  color: #f5eee8;
   text-align: left;
   cursor: grab;
   touch-action: none;
 }
 .ticket-stub:active { cursor: grabbing; }
-.ticket-stub:focus-visible { z-index: 3; outline: 2px solid #e0c46f; outline-offset: 3px; }
-.ticket-stub > span:first-child { color: #e0c46f; font-size: 12px; font-weight: 500; }
+.ticket-stub:focus-visible { z-index: 3; outline: 2px solid #ff7a45; outline-offset: 3px; }
+.ticket-stub > span:first-child { color: #ff7a45; font-size: 12px; font-weight: 500; }
 .ticket-stub .stub-date { color: #d4d2da; font-size: 12px; line-height: 1.45; }
-.ticket-stub b { color: #fff; font-size: 20px; font-weight: 700; white-space: nowrap; }
+.ticket-stub b { color: #f5eee8; font-size: 20px; font-weight: 700; white-space: nowrap; }
 .ticket-stub::before,
-.ticket-stub::after { position: absolute; z-index: 3; left: -9px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at center, transparent 0 7px, #e0c46f 7.5px); content: ''; pointer-events: none; }
+.ticket-stub::after { position: absolute; z-index: 3; left: -9px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at center, transparent 0 7px, #ff7a45 7.5px); content: ''; pointer-events: none; }
 .ticket-stub::before { top: -1px; }
 .ticket-stub::after { bottom: -1px; }
-.ticket.is-selected .ticket-paper { border-color: rgba(224,196,111,.8); }
+.ticket.is-selected .ticket-paper { border-color: rgba(255,90,31,.85); }
 .ticket.is-torn .ticket-paper {
   width: 100%;
   grid-template-columns: minmax(0, 1fr);
-  border-color: rgba(224,196,111,.8);
+  border-color: rgba(255,90,31,.85);
   clip-path: polygon(0 0,97% 0,98% 3%,100% 5%,99% 8%,100% 11%,99% 14%,100% 17%,99% 20%,100% 23%,99% 26%,100% 29%,99% 32%,100% 35%,99% 38%,100% 41%,99% 44%,100% 47%,99% 50%,100% 53%,99% 56%,100% 59%,99% 62%,100% 65%,99% 68%,100% 71%,99% 74%,100% 77%,99% 80%,100% 83%,99% 86%,100% 89%,99% 92%,100% 95%,98% 97%,97% 100%,0 100%);
 }
 .ticket.is-torn .ticket-perforation { display: none; }

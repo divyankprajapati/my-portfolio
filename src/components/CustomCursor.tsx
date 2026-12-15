@@ -18,9 +18,9 @@ interface Sparkle {
   maxAge: number
 }
 
-const ACCENT_HEX = '#e0c46f'
-const ACCENT_RGB = '224, 196, 111'
-const CORE_RGB = '255, 244, 214'
+const ACCENT_HEX = '#ff5a1f'
+const ACCENT_RGB = '255, 90, 31'
+const CORE_RGB = '245, 238, 232'
 
 const TRAIL_MAX_AGE = 280 // ms
 const SPARKLE_STEP_DIST = 14 // px between spawned sparkles
