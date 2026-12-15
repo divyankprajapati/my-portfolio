@@ -21,8 +21,9 @@ interface HeroNameProps {
   transition?: { duration: number; delay: number; ease?: readonly [number, number, number, number] }
 }
 
-const PAD = 38 // px overflow padding around text for scattered particles
-const HOVER_RADIUS = 56 // px radius of dispersion around cursor
+const PAD = 36 // px overflow padding around text for scattered particles
+const HOVER_RADIUS = 26 // px outer radius of dispersion around cursor
+const INNER_HOLE = 11 // px clean void radius inside the cursor ring
 const SAMPLE_STEP = 2 // CSS px grid step for glyph particle sampling
 
 const HeroName: React.FC<HeroNameProps> = ({
@@ -135,9 +136,9 @@ const HeroName: React.FC<HeroNameProps> = ({
               vx: 0,
               vy: 0,
               color: `rgba(${r}, ${g}, ${b}, ${(alpha / 255).toFixed(2)})`,
-              size: 0.9 + Math.random() * 1.15,
+              size: 1.2 + Math.random() * 0.9,
               scatterAngle: Math.random() * Math.PI * 2,
-              scatterForce: 0.5 + Math.random() * 1.1,
+              scatterForce: 0.35 + Math.random() * 0.9,
             })
           }
         }
@@ -169,32 +170,11 @@ const HeroName: React.FC<HeroNameProps> = ({
         // 1. Draw razor-sharp base typography
         drawCrispText()
 
-        // 2. If hovering or any particles are still settling back, punch out & draw scattered particles
+        // 2. Update displaced/returning particles & erase their home cells so there is zero ghosting
         let anyMoving = false
         if (isHovering || hasDisplaced) {
-          // Dissolve the solid text inside the cursor's circular radius
-          if (isHovering) {
-            ctx.save()
-            ctx.globalCompositeOperation = 'destination-out'
-            const eraseGrad = ctx.createRadialGradient(
-              mouseX,
-              mouseY,
-              HOVER_RADIUS * 0.15,
-              mouseX,
-              mouseY,
-              HOVER_RADIUS
-            )
-            eraseGrad.addColorStop(0, 'rgba(0, 0, 0, 1)')
-            eraseGrad.addColorStop(0.6, 'rgba(0, 0, 0, 0.92)')
-            eraseGrad.addColorStop(1, 'rgba(0, 0, 0, 0)')
-            ctx.fillStyle = eraseGrad
-            ctx.beginPath()
-            ctx.arc(mouseX, mouseY, HOVER_RADIUS, 0, Math.PI * 2)
-            ctx.fill()
-            ctx.restore()
-          }
+          const activeParticles: GlyphParticle[] = []
 
-          // Update & draw particles near the cursor or returning home
           for (let i = 0; i < particles.length; i++) {
             const p = particles[i]
             let inZone = false
@@ -206,44 +186,63 @@ const HeroName: React.FC<HeroNameProps> = ({
               if (dist < HOVER_RADIUS) {
                 inZone = true
                 const strength = 1 - dist / HOVER_RADIUS
-                const push = strength * strength * 22 * p.scatterForce
-                const dirAngle = Math.atan2(dy, dx) + (p.scatterAngle - Math.PI) * 0.45
-                const targetX = p.hx + Math.cos(dirAngle) * push
-                const targetY = p.hy + Math.sin(dirAngle) * push
+                const baseAngle = dist > 0.5 ? Math.atan2(dy, dx) : p.scatterAngle
+                const dirAngle = baseAngle + (p.scatterAngle - Math.PI) * 0.35
+                const minDist = INNER_HOLE + 1.5 + p.scatterForce * 7 * strength
+                const targetDist = Math.max(dist + strength * 6 * p.scatterForce, minDist)
+                const targetX = mouseX + Math.cos(dirAngle) * targetDist
+                const targetY = mouseY + Math.sin(dirAngle) * targetDist
 
-                p.vx += (targetX - p.x) * 0.22
-                p.vy += (targetY - p.y) * 0.22
-                p.vx *= 0.72
-                p.vy *= 0.72
+                p.vx += (targetX - p.x) * 0.28
+                p.vy += (targetY - p.y) * 0.28
+                p.vx *= 0.7
+                p.vy *= 0.7
                 p.x += p.vx
                 p.y += p.vy
                 anyMoving = true
-
-                ctx.fillStyle = p.color
-                ctx.fillRect(p.x, p.y, p.size, p.size)
+                activeParticles.push(p)
                 continue
               }
             }
 
-            // Spring back to home if displaced
             const hxDiff = p.hx - p.x
             const hyDiff = p.hy - p.y
             if (!inZone && (Math.abs(hxDiff) > 0.25 || Math.abs(hyDiff) > 0.25)) {
-              p.vx += hxDiff * 0.18
-              p.vy += hyDiff * 0.18
-              p.vx *= 0.74
-              p.vy *= 0.74
+              p.vx += hxDiff * 0.22
+              p.vy += hyDiff * 0.22
+              p.vx *= 0.72
+              p.vy *= 0.72
               p.x += p.vx
               p.y += p.vy
               anyMoving = true
-
-              ctx.fillStyle = p.color
-              ctx.fillRect(p.x, p.y, p.size, p.size)
+              activeParticles.push(p)
             } else if (!inZone) {
               p.x = p.hx
               p.y = p.hy
               p.vx = 0
               p.vy = 0
+            }
+          }
+
+          if (activeParticles.length > 0 || isHovering) {
+            ctx.save()
+            ctx.globalCompositeOperation = 'destination-out'
+            ctx.fillStyle = '#000000'
+            if (isHovering) {
+              ctx.beginPath()
+              ctx.arc(mouseX, mouseY, HOVER_RADIUS * 0.85, 0, Math.PI * 2)
+              ctx.fill()
+            }
+            for (let i = 0; i < activeParticles.length; i++) {
+              const p = activeParticles[i]
+              ctx.fillRect(p.hx - 0.5, p.hy - 0.5, SAMPLE_STEP + 1, SAMPLE_STEP + 1)
+            }
+            ctx.restore()
+
+            for (let i = 0; i < activeParticles.length; i++) {
+              const p = activeParticles[i]
+              ctx.fillStyle = p.color
+              ctx.fillRect(p.x, p.y, p.size, p.size)
             }
           }
 
