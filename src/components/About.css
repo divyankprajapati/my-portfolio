@@ -2,6 +2,8 @@
   --about-paper: #16161b;
   --about-paper-inner: #101014;
   --about-paper-border: rgba(245, 238, 232, 0.1);
+  --about-card-dashed-border: rgba(245, 238, 232, 0.22);
+  --about-card-grid: rgba(245, 238, 232, 0.032);
   --about-paper-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
   --about-grid-line: rgba(245, 238, 232, 0.035);
   position: relative;
@@ -21,6 +23,8 @@
   --about-paper: #faf6f2;
   --about-paper-inner: #f5eee8;
   --about-paper-border: rgba(17, 17, 20, 0.1);
+  --about-card-dashed-border: rgba(17, 17, 20, 0.2);
+  --about-card-grid: rgba(17, 17, 20, 0.04);
   --about-paper-shadow: 0 20px 44px rgba(17, 17, 20, 0.08);
   --about-grid-line: rgba(17, 17, 20, 0.05);
 }
@@ -41,15 +45,19 @@
   gap: clamp(24px, 3.5vw, 44px);
   align-items: center;
   padding: clamp(22px, 3vw, 34px);
-  border-radius: 18px;
-  background: var(--about-paper);
-  border: 1px solid var(--about-paper-border);
+  border-radius: 22px;
+  background-color: var(--about-paper);
+  background-image:
+    linear-gradient(to right, var(--about-card-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--about-card-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1.5px dashed var(--about-card-dashed-border);
   box-shadow: var(--about-paper-shadow);
   transition: border-color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
 }
 
 .about-featured-card:hover {
-  border-color: rgba(255, 90, 31, 0.36);
+  border-color: rgba(255, 90, 31, 0.55);
   transform: translateY(-2px);
 }
 
@@ -308,16 +316,20 @@
   flex-direction: column;
   gap: 12px;
   padding: 22px;
-  border-radius: 16px;
-  background: var(--about-paper);
-  border: 1px solid var(--about-paper-border);
+  border-radius: 20px;
+  background-color: var(--about-paper);
+  background-image:
+    linear-gradient(to right, var(--about-card-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--about-card-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1.5px dashed var(--about-card-dashed-border);
   box-shadow: var(--about-paper-shadow);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
 }
 
 .about-archive-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 90, 31, 0.45);
+  border-color: rgba(255, 90, 31, 0.55);
 }
 
 .about-archive-meta {
