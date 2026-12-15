@@ -40,6 +40,61 @@ section[id] { scroll-margin-top: 84px; }
   text-align: right;
 }
 
+/* Reusable red/orange corner-bracket hover effect for buttons */
+.bracket-hover {
+  position: relative;
+}
+
+.bracket-hover::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  background:
+    linear-gradient(#e8412a, #e8412a) left top / 10px 2px no-repeat,
+    linear-gradient(#e8412a, #e8412a) left top / 2px 10px no-repeat,
+    linear-gradient(#e8412a, #e8412a) right top / 10px 2px no-repeat,
+    linear-gradient(#e8412a, #e8412a) right top / 2px 10px no-repeat,
+    linear-gradient(#e8412a, #e8412a) left bottom / 10px 2px no-repeat,
+    linear-gradient(#e8412a, #e8412a) left bottom / 2px 10px no-repeat,
+    linear-gradient(#e8412a, #e8412a) right bottom / 10px 2px no-repeat,
+    linear-gradient(#e8412a, #e8412a) right bottom / 2px 10px no-repeat;
+}
+
+.bracket-hover:hover::after,
+.bracket-hover:focus-visible::after,
+.bracket-hover:active::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 600px) {
+  .bracket-hover::after {
+    inset: -5px;
+    background:
+      linear-gradient(#e8412a, #e8412a) left top / 8px 2px no-repeat,
+      linear-gradient(#e8412a, #e8412a) left top / 2px 8px no-repeat,
+      linear-gradient(#e8412a, #e8412a) right top / 8px 2px no-repeat,
+      linear-gradient(#e8412a, #e8412a) right top / 2px 8px no-repeat,
+      linear-gradient(#e8412a, #e8412a) left bottom / 8px 2px no-repeat,
+      linear-gradient(#e8412a, #e8412a) left bottom / 2px 8px no-repeat,
+      linear-gradient(#e8412a, #e8412a) right bottom / 8px 2px no-repeat,
+      linear-gradient(#e8412a, #e8412a) right bottom / 2px 8px no-repeat;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; }

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import profileImg from '../assets/profile.png'
+import { AnimatePresence, motion } from 'framer-motion'
 import wordmark from '../assets/logo-wordmark.svg'
+import HeroName from './HeroName'
 import './Hero.css'
 
 const fadeUp = (delay: number) => ({
@@ -20,6 +20,7 @@ const NAV_ITEMS = ['Home', 'About', 'Skills', 'Experience']
 
 const Hero: React.FC = () => {
   const [activeSection, setActiveSection] = useState('home')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const sections = NAV_ITEMS.map(item => document.getElementById(item.toLowerCase())).filter((section): section is HTMLElement => section !== null)
@@ -37,53 +38,126 @@ const Hero: React.FC = () => {
       className="hero-glow"
       style={{
         position: 'relative', width: '100%', minHeight: '100svh',
-        overflow: 'hidden', paddingBlock: 'clamp(5rem, 10vw, 8rem)',
+        overflow: 'hidden',
         color: '#ffffff', fontFamily: "'Inter', sans-serif",
       }}
     >
+      <div className="hero-surface" aria-hidden="true" />
 
-      {/* â”€â”€ Navbar â”€â”€ */}
+      {/* ── Navbar ── */}
       <motion.nav
         className="hero-nav"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
       >
-        <a className="hero-brand" href="#home" aria-label="Divyank Prajapati home">
-          <span className="hero-brand-mark" aria-hidden="true">&lt;/&gt;</span>
-          <img src={wordmark} alt="Divyank Prajapati, Full Stack Developer" />
-        </a>
-
-        <ul className="hero-nav-links">
-          {NAV_ITEMS.map((item, i) => (
-            <motion.li key={item} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 + i * 0.07 }}>
-              <a
-                href={`#${item.toLowerCase()}`}
-                className={`nav-link${activeSection === item.toLowerCase() ? ' is-active' : ''}`}
-                aria-current={activeSection === item.toLowerCase() ? 'location' : undefined}
-              >
-                {item}
-              </a>
-            </motion.li>
-          ))}
-        </ul>
-
-        <motion.a
-          href="/Divyank_Prajapati_Resume.pdf"
-          download
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.97 }}
-          className="hero-resume-btn"
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 5v14M5 12l7 7 7-7" />
+        <div className="hero-nav-left">
+          <a className="hero-brand" href="#home" aria-label="Divyank Prajapati home">
+            <span className="hero-brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <img src={wordmark} alt="Divyank Prajapati, Full Stack Developer" />
+          </a>
+          <svg
+            className="hero-notch-curve hero-notch-curve-left"
+            viewBox="0 0 56 48"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0,0 H56 C34,0 26,48 0,48 Z" fill="var(--hero-frame-bg)" />
           </svg>
-          Resume
-        </motion.a>
+        </div>
+
+        <div className="hero-nav-right-tab">
+          <svg
+            className="hero-notch-curve hero-notch-curve-right"
+            viewBox="0 0 56 48"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0,0 H56 V48 C30,48 22,0 0,0 Z" fill="var(--hero-frame-bg)" />
+          </svg>
+          <div className="hero-nav-right">
+            <ul className="hero-nav-links">
+              {NAV_ITEMS.map((item, i) => (
+                <motion.li key={item} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 + i * 0.07 }}>
+                  <a
+                    href={`#${item.toLowerCase()}`}
+                    className={`nav-link${activeSection === item.toLowerCase() ? ' is-active' : ''}`}
+                    aria-current={activeSection === item.toLowerCase() ? 'location' : undefined}
+                  >
+                    {item}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+
+            <motion.a
+              href="/Divyank_Prajapati_Resume.pdf"
+              download
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="hero-resume-btn bracket-hover"
+            >
+              <span>Resume</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </motion.a>
+          </div>
+
+          <button
+            type="button"
+            className={`hero-menu-toggle bracket-hover${mobileMenuOpen ? ' is-open' : ''}`}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(prev => !prev)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </motion.nav>
+
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="hero-mobile-menu"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <ul className="hero-mobile-menu-links">
+              {NAV_ITEMS.map(item => (
+                <li key={item}>
+                  <a
+                    href={`#${item.toLowerCase()}`}
+                    className={`nav-link${activeSection === item.toLowerCase() ? ' is-active' : ''}`}
+                    aria-current={activeSection === item.toLowerCase() ? 'location' : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="/Divyank_Prajapati_Resume.pdf"
+              download
+              className="hero-resume-btn bracket-hover"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Resume</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           DESKTOP layout (hidden on mobile)
@@ -105,26 +179,11 @@ const Hero: React.FC = () => {
           </span>
         </motion.div>
 
-        {/* Center photo */}
-        <div className="hero-portrait-wrap">
-          <motion.div
-            className="photo-mask"
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.2, ease: 'easeOut' }}
-            style={{ width: 'clamp(260px, 36vw, 380px)', height: '42vh', position: 'relative', flexShrink: 0 }}
-          >
-            <div className="photo-fade" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%', zIndex: 3 }} />
-            <img src={profileImg} alt="Divyank Prajapati"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block', filter: 'brightness(0.9) contrast(1.05)' }} />
-          </motion.div>
-        </div>
-
         {/* Left contact info */}
         <motion.div className="hero-side" {...fadeUp(0.9)}
           style={{ position: 'absolute', left: '48px', top: '50%', zIndex: 5, display: 'flex', flexDirection: 'column', gap: '2px' }}
         >
-          <span style={{ color: '#c9a84c', fontSize: '1rem', marginBottom: '8px', display: 'block' }}>âœ¦</span>
+          <span style={{ color: '#c9a84c', fontSize: '1rem', marginBottom: '8px', display: 'block' }}>✦</span>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>Mehsana, Gujarat</p>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>India</p>
           <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>+91 9016747804</p>
@@ -133,14 +192,12 @@ const Hero: React.FC = () => {
 
         {/* Name + desc + buttons */}
         <div className="hero-content-block">
-          <motion.h1 className="hero-name"
-            initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }}
+          <HeroName
+            className="hero-name"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-            style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic', margin: '0 0 14px' }}
-          >
-            <span className="hero-name-white">Divyank </span>
-            <span className="hero-name-accent">Prajapati</span>
-          </motion.h1>
+          />
 
           <motion.p className="hero-desc" {...fadeUp(0.65)}>
             I'm a <span className="hero-desc-accent">MERN Stack Developer</span> at Limbani Software, building modern web applications
@@ -149,16 +206,16 @@ const Hero: React.FC = () => {
           </motion.p>
 
           <motion.div {...fadeUp(0.8)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
-            <motion.a href="#projects" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
+            <motion.a href="#projects" className="bracket-hover" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
               style={{ color: '#ffffff', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 400, border: '1px solid #ffffff', borderRadius: '50px', padding: '12px 28px', background: 'transparent', transition: 'background 0.2s, color 0.2s', whiteSpace: 'nowrap' }}
               onMouseEnter={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.color = '#000000' }}
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#ffffff' }}
-            >Explore My Work â†’</motion.a>
-            <motion.a href="#contact" whileHover={{ x: 4 }}
+            >Explore My Work →</motion.a>
+            <motion.a href="#contact" className="bracket-hover" whileHover={{ x: 4 }}
               style={{ color: '#cccccc', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 400, borderBottom: '1px solid #555555', paddingBottom: '2px', transition: 'color 0.2s, border-color 0.2s', whiteSpace: 'nowrap' }}
               onMouseEnter={e => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.borderBottomColor = '#ffffff' }}
               onMouseLeave={e => { e.currentTarget.style.color = '#cccccc'; e.currentTarget.style.borderBottomColor = '#555555' }}
-            >âœ‰ Contact Me</motion.a>
+            >✉ Contact Me</motion.a>
           </motion.div>
         </div>
 
@@ -169,26 +226,14 @@ const Hero: React.FC = () => {
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="hero-mobile-wrap">
 
-        {/* Photo â€” mask fades bottom via CSS */}
-        <motion.div
-          className="hero-mobile-photo"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-        >
-          <img src={profileImg} alt="Divyank Prajapati" />
-        </motion.div>
-
-        {/* Content â€” overlaps photo bottom slightly */}
+        {/* Content */}
         <div className="hero-mobile-content">
-          <motion.h1 className="hero-name"
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}
-          >
-            <span className="hero-name-white">Divyank </span>
-            <span className="hero-name-accent">Prajapati</span>
-          </motion.h1>
+          <HeroName
+            className="hero-name"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+          />
 
           <motion.p className="hero-desc" {...fadeUp(0.5)}>
             I'm a <span className="hero-desc-accent">MERN Stack Developer</span> at Limbani Software, building modern web
@@ -198,8 +243,8 @@ const Hero: React.FC = () => {
           </motion.p>
 
           <motion.div className="hero-mobile-btns" {...fadeUp(0.65)}>
-            <a href="#projects" className="hero-mobile-btn-primary">Explore My Work â†’</a>
-            <a href="#contact" className="hero-mobile-btn-secondary">Contact Me</a>
+            <a href="#projects" className="hero-mobile-btn-primary bracket-hover">Explore My Work →</a>
+            <a href="#contact" className="hero-mobile-btn-secondary bracket-hover">Contact Me</a>
           </motion.div>
         </div>
 
