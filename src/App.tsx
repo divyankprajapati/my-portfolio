@@ -20,8 +20,9 @@ const getInitialTheme = (): ThemeMode => {
 const App: React.FC = () => {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [menuClosing, setMenuClosing] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
-  const [menuOriginY, setMenuOriginY] = useState('50vh')
+  const [menuScrollY, setMenuScrollY] = useState(0)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -52,9 +53,19 @@ const App: React.FC = () => {
   const toggleTheme = () => setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
 
   const openMenu = () => {
-    setMenuOriginY(`${window.scrollY + window.innerHeight * 0.5}px`)
+    setMenuClosing(false)
+    setMenuScrollY(window.scrollY)
     setMenuOpen(true)
   }
+
+  const closeMenu = () => {
+    if (!menuOpen) return
+    setMenuClosing(true)
+    setMenuOpen(false)
+    window.setTimeout(() => setMenuClosing(false), 680)
+  }
+
+  const isMenuTransitioning = menuOpen || menuClosing
 
   return (
     <MotionConfig reducedMotion="user">
@@ -63,13 +74,25 @@ const App: React.FC = () => {
         isOpen={menuOpen}
         activeSection={activeSection}
         theme={theme}
-        onClose={() => setMenuOpen(false)}
+        onClose={closeMenu}
         onToggleTheme={toggleTheme}
       />
       <div
-        className={`page-shell${menuOpen ? ' is-menu-open' : ''}`}
-        style={menuOpen ? { transformOrigin: `10% ${menuOriginY}` } : undefined}
-        onClick={menuOpen ? () => setMenuOpen(false) : undefined}
+        className={`page-shell${menuOpen ? ' is-menu-open' : ''}${menuClosing ? ' is-menu-closing' : ''}`}
+        style={
+          isMenuTransitioning
+            ? ({
+                '--menu-scroll-y': `${menuScrollY}px`,
+                transformOrigin: `10% ${menuScrollY + window.innerHeight * 0.5}px`,
+              } as React.CSSProperties)
+            : undefined
+        }
+        onTransitionEnd={e => {
+          if (e.target === e.currentTarget && e.propertyName === 'transform' && !menuOpen) {
+            setMenuClosing(false)
+          }
+        }}
+        onClick={menuOpen ? closeMenu : undefined}
       >
         <Hero
           theme={theme}

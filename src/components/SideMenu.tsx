@@ -40,7 +40,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
     window.setTimeout(() => {
       const target = document.getElementById(id)
       target?.scrollIntoView({ behavior: 'smooth' })
-    }, 280)
+    }, 660)
   }
 
   return (
@@ -56,10 +56,10 @@ const SideMenu: React.FC<SideMenuProps> = ({
             className="site-menu-close-btn bracket-hover"
             onClick={onClose}
             aria-label="Close navigation menu"
+            title="Close navigation menu"
             tabIndex={isOpen ? 0 : -1}
           >
-            <span>Close</span>
-            <X size={15} className="site-menu-close-icon" aria-hidden="true" />
+            <X size={18} className="site-menu-close-icon" aria-hidden="true" />
           </button>
         </div>
 

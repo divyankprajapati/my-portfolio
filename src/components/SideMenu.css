@@ -19,6 +19,22 @@
   cursor: pointer;
 }
 
+.page-shell.is-menu-closing {
+  will-change: transform;
+}
+
+.page-shell.is-menu-open .hero-nav,
+.page-shell.is-menu-closing .hero-nav {
+  top: var(--menu-scroll-y, 0px);
+}
+
+.page-shell.is-menu-open .viewport-frame,
+.page-shell.is-menu-closing .viewport-frame {
+  top: var(--menu-scroll-y, 0px);
+  bottom: auto;
+  height: 100vh;
+}
+
 .page-shell.is-menu-open * {
   pointer-events: none;
 }
@@ -62,17 +78,14 @@
 .site-menu-close-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 14px;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border: 1px solid rgba(245, 238, 232, 0.18);
   border-radius: 10px;
   background: rgba(245, 238, 232, 0.06);
   color: #f5eee8;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
