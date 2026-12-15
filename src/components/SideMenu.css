@@ -9,10 +9,10 @@
     border-radius 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
 .page-shell.is-menu-open {
+  will-change: transform;
   transform: translateX(-23vw) scale(0.86) rotate(-2.2deg);
   border-radius: 22px;
   box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);

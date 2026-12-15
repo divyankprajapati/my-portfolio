@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto+Slab:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --hero-frame-pad: 12px;
-  --hero-notch-radius: 28px;
+  --hero-frame-pad: 14px;
+  --hero-notch-radius: 34px;
 }
 
 .hero-glow {
@@ -40,7 +40,7 @@
 .viewport-frame-cutout {
   position: absolute;
   inset: var(--hero-frame-pad);
-  border-radius: 28px;
+  border-radius: 34px;
   box-shadow: 0 0 0 48px var(--hero-frame-bg);
 }
 
