@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import wordmark from '../assets/logo-wordmark.svg'
+import { Mail, MapPin, Moon, Phone, Sun } from 'lucide-react'
+import type { ThemeMode } from '../App'
 import HeroName from './HeroName'
 import './Hero.css'
+
+interface HeroProps {
+  theme: ThemeMode
+  onToggleTheme: () => void
+}
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 30 },
@@ -18,7 +24,7 @@ const fadeIn = (delay: number) => ({
 
 const NAV_ITEMS = ['Home', 'About', 'Skills', 'Experience']
 
-const Hero: React.FC = () => {
+const Hero: React.FC<HeroProps> = ({ theme, onToggleTheme }) => {
   const [activeSection, setActiveSection] = useState('home')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -39,10 +45,15 @@ const Hero: React.FC = () => {
       style={{
         position: 'relative', width: '100%', minHeight: '100svh',
         overflow: 'hidden',
-        color: '#ffffff', fontFamily: "'Inter', sans-serif",
+        color: 'var(--text-primary)', fontFamily: "'Inter', sans-serif",
       }}
     >
       <div className="hero-surface" aria-hidden="true" />
+
+      {/* Fixed 4-sided viewport frame with rounded inner corners */}
+      <div className="viewport-frame" aria-hidden="true">
+        <div className="viewport-frame-cutout" />
+      </div>
 
       {/* ── Navbar ── */}
       <motion.nav
@@ -54,26 +65,26 @@ const Hero: React.FC = () => {
         <div className="hero-nav-left">
           <a className="hero-brand" href="#home" aria-label="Divyank Prajapati home">
             <span className="hero-brand-mark" aria-hidden="true">&lt;/&gt;</span>
-            <img src={wordmark} alt="Divyank Prajapati, Full Stack Developer" />
+            <span className="hero-brand-name">Divyank Prajapati</span>
           </a>
           <svg
             className="hero-notch-curve hero-notch-curve-left"
-            viewBox="0 0 56 48"
+            viewBox="0 0 54 44"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M0,0 H56 C34,0 26,48 0,48 Z" fill="var(--hero-frame-bg)" />
+            <path d="M0,0 H54 C30,0 24,44 0,44 Z" fill="var(--hero-frame-bg)" />
           </svg>
         </div>
 
         <div className="hero-nav-right-tab">
           <svg
             className="hero-notch-curve hero-notch-curve-right"
-            viewBox="0 0 56 48"
+            viewBox="0 0 54 44"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M0,0 H56 V48 C30,48 22,0 0,0 Z" fill="var(--hero-frame-bg)" />
+            <path d="M0,0 H54 V44 C30,44 24,0 0,0 Z" fill="var(--hero-frame-bg)" />
           </svg>
           <div className="hero-nav-right">
             <ul className="hero-nav-links">
@@ -89,6 +100,16 @@ const Hero: React.FC = () => {
                 </motion.li>
               ))}
             </ul>
+
+            <button
+              type="button"
+              className="hero-theme-btn bracket-hover"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
 
             <motion.a
               href="/Divyank_Prajapati_Resume.pdf"
@@ -144,17 +165,29 @@ const Hero: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <a
-              href="/Divyank_Prajapati_Resume.pdf"
-              download
-              className="hero-resume-btn bracket-hover"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span>Resume</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
-            </a>
+            <div className="hero-mobile-menu-actions">
+              <a
+                href="/Divyank_Prajapati_Resume.pdf"
+                download
+                className="hero-resume-btn bracket-hover"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span>Resume</span>
+                <span className="techix-btn-circle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </a>
+              <button
+                type="button"
+                className="hero-theme-btn bracket-hover"
+                onClick={onToggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -174,20 +207,25 @@ const Hero: React.FC = () => {
         <motion.div className="hero-side" {...fadeIn(0.8)}
           style={{ position: 'absolute', top: '100px', right: '48px', zIndex: 5 }}
         >
-          <span style={{ fontSize: '0.78rem', color: '#aaaaaa', fontWeight: 300, letterSpacing: '0.03em' }}>
+          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 300, letterSpacing: '0.03em' }}>
             Let's build something great together.
           </span>
         </motion.div>
 
         {/* Left contact info */}
-        <motion.div className="hero-side" {...fadeUp(0.9)}
-          style={{ position: 'absolute', left: '48px', top: '50%', zIndex: 5, display: 'flex', flexDirection: 'column', gap: '2px' }}
-        >
-          <span style={{ color: '#c9a84c', fontSize: '1rem', marginBottom: '8px', display: 'block' }}>✦</span>
-          <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>Mehsana, Gujarat</p>
-          <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>India</p>
-          <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>+91 9016747804</p>
-          <p style={{ margin: 0, fontSize: '0.76rem', color: '#cccccc', fontWeight: 300, lineHeight: 1.85 }}>prajapatidivyank251@gmail.com</p>
+        <motion.div className="hero-side hero-contact-info" {...fadeUp(0.9)}>
+          <div className="hero-contact-item">
+            <MapPin size={15} className="hero-contact-icon" aria-hidden="true" />
+            <span>Mehsana, Gujarat, India</span>
+          </div>
+          <a href="tel:+919016747804" className="hero-contact-item">
+            <Phone size={15} className="hero-contact-icon" aria-hidden="true" />
+            <span>+91 9016747804</span>
+          </a>
+          <a href="mailto:prajapatidivyank251@gmail.com" className="hero-contact-item">
+            <Mail size={15} className="hero-contact-icon" aria-hidden="true" />
+            <span>prajapatidivyank251@gmail.com</span>
+          </a>
         </motion.div>
 
         {/* Name + desc + buttons */}
@@ -206,16 +244,13 @@ const Hero: React.FC = () => {
           </motion.p>
 
           <motion.div {...fadeUp(0.8)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
-            <motion.a href="#projects" className="bracket-hover" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
-              style={{ color: '#ffffff', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 400, border: '1px solid #ffffff', borderRadius: '50px', padding: '12px 28px', background: 'transparent', transition: 'background 0.2s, color 0.2s', whiteSpace: 'nowrap' }}
-              onMouseEnter={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.color = '#000000' }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#ffffff' }}
-            >Explore My Work →</motion.a>
-            <motion.a href="#contact" className="bracket-hover" whileHover={{ x: 4 }}
-              style={{ color: '#cccccc', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 400, borderBottom: '1px solid #555555', paddingBottom: '2px', transition: 'color 0.2s, border-color 0.2s', whiteSpace: 'nowrap' }}
-              onMouseEnter={e => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.borderBottomColor = '#ffffff' }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#cccccc'; e.currentTarget.style.borderBottomColor = '#555555' }}
-            >✉ Contact Me</motion.a>
+            <motion.a href="#projects" className="hero-cta-primary bracket-hover" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <span>Explore My Work</span>
+              <span className="techix-btn-circle" aria-hidden="true">→</span>
+            </motion.a>
+            <motion.a href="#contact" className="hero-cta-secondary bracket-hover" whileHover={{ x: 4 }}>
+              ✉ Contact Me
+            </motion.a>
           </motion.div>
         </div>
 

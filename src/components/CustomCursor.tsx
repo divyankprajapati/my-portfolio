@@ -18,9 +18,9 @@ interface Sparkle {
   maxAge: number
 }
 
-const ACCENT_HEX = '#e0c46f'
-const ACCENT_RGB = '224, 196, 111'
-const CORE_RGB = '255, 244, 214'
+const ACCENT_HEX = '#ff5a1f'
+const ACCENT_RGB = '255, 90, 31'
+const CORE_RGB = '245, 238, 232'
 
 const TRAIL_MAX_AGE = 280 // ms
 const SPARKLE_STEP_DIST = 14 // px between spawned sparkles
@@ -158,6 +158,7 @@ const CustomCursor: React.FC = () => {
     let hasMoved = false
     let isVisible = false
     let hoveredEl: HTMLElement | null = null
+    let isHoveringName = false
     let isPressed = false
     let ringAngle = -0.35
 
@@ -183,10 +184,11 @@ const CustomCursor: React.FC = () => {
       }
       isVisible = true
 
-      const hit = INTERACTIVE_SELECTOR
-        ? (document.elementFromPoint(e.clientX, e.clientY) ?? (e.target as Element | null))
+      const elem = document.elementFromPoint(e.clientX, e.clientY) ?? (e.target as Element | null)
+      isHoveringName = Boolean(elem?.closest?.('.hero-name'))
+      hoveredEl = INTERACTIVE_SELECTOR
+        ? ((elem?.closest?.(INTERACTIVE_SELECTOR) as HTMLElement | null) ?? null)
         : null
-      hoveredEl = (hit?.closest?.(INTERACTIVE_SELECTOR) as HTMLElement | null) ?? null
     }
 
     const onMouseLeave = () => {
@@ -354,40 +356,35 @@ const CustomCursor: React.FC = () => {
           bracketAlpha += (0 - bracketAlpha) * snapEase
         }
 
-        // Soft radial ambient glow
-        const glowRadius = isHoveringTarget ? 64 : 52
-        const glow = ctx.createRadialGradient(currX, currY, 0, currX, currY, glowRadius)
-        glow.addColorStop(0, `rgba(${ACCENT_RGB}, 0.22)`)
-        glow.addColorStop(0.45, `rgba(${ACCENT_RGB}, 0.08)`)
-        glow.addColorStop(1, `rgba(${ACCENT_RGB}, 0)`)
-        ctx.fillStyle = glow
-        ctx.beginPath()
-        ctx.arc(currX, currY, glowRadius, 0, Math.PI * 2)
-        ctx.fill()
-
         // 4 viewfinder corner brackets around hovered button / nav
         drawCornerBrackets(ctx, bx, by, bw, bh, bracketAlpha, bracketIsWhite)
 
-        // Outer elliptical ring & inner dot (fade out cleanly when locked onto a target)
+        // Outer ring & inner dot (compact & crisp, no large ambient haze)
         const ringAlpha = Math.max(0, 1 - bracketAlpha * 1.15)
         ctx.save()
         ctx.translate(currX, currY)
-        ctx.rotate(ringAngle)
+        if (!isHoveringName) ctx.rotate(ringAngle)
         if (ringAlpha > 0.02) {
           const pressScale = isPressed ? 0.82 : 1
           ctx.beginPath()
-          ctx.ellipse(0, 0, 9.5 * pressScale, 12.5 * pressScale, 0, 0, Math.PI * 2)
-          ctx.strokeStyle = `rgba(${ACCENT_RGB}, ${0.85 * ringAlpha})`
-          ctx.lineWidth = 1.15
+          if (isHoveringName) {
+            ctx.arc(0, 0, 11 * pressScale, 0, Math.PI * 2)
+          } else {
+            ctx.ellipse(0, 0, 5.5 * pressScale, 7.5 * pressScale, 0, 0, Math.PI * 2)
+          }
+          ctx.strokeStyle = `rgba(${ACCENT_RGB}, ${0.88 * ringAlpha})`
+          ctx.lineWidth = isHoveringName ? 1.3 : 1.1
           ctx.shadowColor = ACCENT_HEX
-          ctx.shadowBlur = 8
+          ctx.shadowBlur = 4
           ctx.stroke()
 
-          // Inner bright comet head
-          ctx.beginPath()
-          ctx.arc(0, 0, isPressed ? 2.2 : 2.8, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(${CORE_RGB}, ${0.98 * ringAlpha})`
-          ctx.fill()
+          // Inner bright comet head (hidden when dispersing name particles)
+          if (!isHoveringName) {
+            ctx.beginPath()
+            ctx.arc(0, 0, isPressed ? 2 : 2.4, 0, Math.PI * 2)
+            ctx.fillStyle = `rgba(${CORE_RGB}, ${0.98 * ringAlpha})`
+            ctx.fill()
+          }
         }
         ctx.restore()
       }
