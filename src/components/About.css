@@ -41,8 +41,8 @@
 .about-featured-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: clamp(24px, 3.5vw, 44px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(180px, 235px);
+  gap: clamp(20px, 2.8vw, 34px);
   align-items: center;
   padding: clamp(22px, 3vw, 34px);
   border-radius: 22px;
@@ -53,7 +53,40 @@
   background-size: 24px 24px;
   border: 1.5px dashed var(--about-card-dashed-border);
   box-shadow: var(--about-paper-shadow);
+  overflow: hidden;
   transition: border-color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.about-portrait-wrap {
+  position: relative;
+  align-self: end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(240px, 28vw, 300px);
+  margin-bottom: calc(-1 * clamp(22px, 3vw, 34px));
+  margin-right: calc(-1 * clamp(22px, 3vw, 34px));
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.about-portrait-glow {
+  position: absolute;
+  inset: 12% 10% 4%;
+  border-radius: 28px;
+  background: radial-gradient(circle at 55% 45%, rgba(255, 90, 31, 0.32), transparent 72%);
+  filter: blur(18px);
+  z-index: 1;
+}
+
+.about-portrait-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: contrast(1.05) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
 }
 
 .about-featured-card:hover {
@@ -324,12 +357,14 @@
   background-size: 22px 22px;
   border: 1.5px dashed var(--about-card-dashed-border);
   box-shadow: var(--about-paper-shadow);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+  will-change: transform, opacity;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 240ms ease;
 }
 
 .about-archive-card:hover {
   transform: translateY(-4px);
   border-color: rgba(255, 90, 31, 0.55);
+  box-shadow: var(--about-paper-shadow), 0 0 28px rgba(255, 90, 31, 0.14);
 }
 
 .about-archive-meta {
@@ -375,12 +410,29 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 1024px) {
+  .about-featured-card {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(150px, 190px);
+  }
+}
+
 @media (max-width: 900px) {
   .about-featured-card {
     grid-template-columns: 1fr;
   }
+  .about-portrait-wrap {
+    height: 230px;
+    margin-right: 0;
+    margin-top: 8px;
+  }
   .about-archive-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-portrait-wrap {
+    display: none;
   }
 }
 

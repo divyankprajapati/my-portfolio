@@ -8,6 +8,7 @@ import {
 } from 'react-icons/si'
 import { FaJava } from 'react-icons/fa'
 import type { ThemeMode } from '../App'
+import heroManImg from '../assets/hero-man.png'
 import HeroName from './HeroName'
 import './Hero.css'
 
@@ -56,14 +57,13 @@ const Hero: React.FC<HeroProps> = ({
   onToggleTheme,
   onOpenMenu,
 }) => {
-
   return (
     <section
       id="home"
       className="hero-glow"
       style={{
         position: 'relative', width: '100%', minHeight: '100svh',
-        overflow: 'hidden',
+        overflowX: 'clip',
         color: 'var(--text-primary)', fontFamily: "'Inter', sans-serif",
       }}
     >
@@ -195,14 +195,37 @@ const Hero: React.FC<HeroProps> = ({
           </a>
         </motion.div>
 
-        {/* Name + desc + buttons */}
+        {/* Centered Display Hero: DIVYANK [pill portrait] / PRAJAPATI + desc + buttons */}
         <div className="hero-content-block">
-          <HeroName
-            className="hero-name"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-          />
+          <div className="hero-name-lockup">
+            <div className="hero-top-name-row">
+              <HeroName
+                word="first"
+                className="hero-name hero-name-top"
+                initial={{ opacity: 0, y: 0 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.85, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+              />
+              <div
+                id="hero-portrait-slot"
+                className="hero-pill-portrait"
+              >
+                <img
+                  src={heroManImg}
+                  alt="Divyank Prajapati"
+                  className="hero-pill-img"
+                />
+              </div>
+            </div>
+
+            <HeroName
+              word="second"
+              className="hero-name hero-name-bottom"
+              initial={{ opacity: 0, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+            />
+          </div>
 
           <motion.p className="hero-desc" {...fadeUp(0.65)}>
             I'm a <span className="hero-desc-accent">MERN Stack Developer</span> at Limbani Software, building modern web applications
@@ -210,7 +233,7 @@ const Hero: React.FC<HeroProps> = ({
             AI Agents, Prompt Engineering, testing and performance optimization.
           </motion.p>
 
-          <motion.div {...fadeUp(0.8)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
+          <motion.div className="hero-cta-row" {...fadeUp(0.8)}>
             <motion.a href="#projects" className="hero-cta-primary bracket-hover" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <span>Explore My Work</span>
               <span className="techix-btn-circle" aria-hidden="true">→</span>
@@ -227,15 +250,34 @@ const Hero: React.FC<HeroProps> = ({
           MOBILE layout (shown â‰¤600px)
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="hero-mobile-wrap">
-
         {/* Content */}
         <div className="hero-mobile-content">
-          <HeroName
-            className="hero-name"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
-          />
+          <div className="hero-name-lockup">
+            <div className="hero-top-name-row">
+              <HeroName
+                word="first"
+                className="hero-name hero-name-top"
+                initial={{ opacity: 0, y: 0 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.85, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+              />
+              <div className="hero-pill-portrait">
+                <img
+                  src={heroManImg}
+                  alt="Divyank Prajapati"
+                  className="hero-pill-img"
+                />
+              </div>
+            </div>
+
+            <HeroName
+              word="second"
+              className="hero-name hero-name-bottom"
+              initial={{ opacity: 0, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+            />
+          </div>
 
           <motion.p className="hero-desc" {...fadeUp(0.5)}>
             I'm a <span className="hero-desc-accent">MERN Stack Developer</span> at Limbani Software, building modern web

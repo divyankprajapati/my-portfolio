@@ -120,10 +120,11 @@ const SideMenu: React.FC<SideMenuProps> = ({
             <a
               href="/Divyank_Prajapati_Resume.pdf"
               download
-              className="site-menu-meta-value"
+              className="site-menu-meta-value site-menu-resume-btn bracket-hover"
               tabIndex={isOpen ? 0 : -1}
             >
-              Download CV ↗
+              <span>Download Resume</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
