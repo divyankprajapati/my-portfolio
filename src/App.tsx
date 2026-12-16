@@ -6,6 +6,7 @@ import About from './components/About'
 import Experience from './components/Experience'
 import Skills from './components/Skills'
 import SideMenu from './components/SideMenu'
+import PortraitScrollTransition from './components/PortraitScrollTransition'
 
 export type ThemeMode = 'dark' | 'light'
 
@@ -100,6 +101,7 @@ const App: React.FC = () => {
           onToggleTheme={toggleTheme}
           onOpenMenu={openMenu}
         />
+        <PortraitScrollTransition />
         <About />
         <Skills />
         <Experience />

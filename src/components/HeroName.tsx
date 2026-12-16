@@ -16,6 +16,7 @@ interface GlyphParticle {
 
 interface HeroNameProps {
   className?: string
+  word?: 'first' | 'second' | 'both'
   initial?: { opacity: number; y: number }
   animate?: { opacity: number; y: number }
   transition?: { duration: number; delay: number; ease?: readonly [number, number, number, number] }
@@ -28,6 +29,7 @@ const SAMPLE_STEP = 2 // CSS px grid step for glyph particle sampling
 
 const HeroName: React.FC<HeroNameProps> = ({
   className = 'hero-name',
+  word = 'both',
   initial = { opacity: 0, y: 40 },
   animate = { opacity: 1, y: 0 },
   transition = { duration: 0.9, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] as const },
@@ -55,8 +57,8 @@ const HeroName: React.FC<HeroNameProps> = ({
     let boxH = 0
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
     let fontSpec = ''
-    const firstPart = 'Divyank'
-    const secondPart = 'Prajapati'
+    const firstPart = 'DIVYANK'
+    const secondPart = 'PRAJAPATI'
     let firstX = PAD
     let firstY = PAD
     let secondX = PAD
@@ -65,8 +67,8 @@ const HeroName: React.FC<HeroNameProps> = ({
     const getThemeColors = () => {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light'
       return {
-        firstColor: isLight ? '#111114' : '#f5eee8',
-        secondColor: '#ff5a1f',
+        firstColor: isLight ? '#111114' : '#f5f2eb',
+        secondColor: '#ff5500',
       }
     }
 
@@ -110,21 +112,24 @@ const HeroName: React.FC<HeroNameProps> = ({
 
       const firstSpan = firstSpanRef.current
       const secondSpan = secondSpanRef.current
-      if (!firstSpan || !secondSpan) return
-
-      const r1 = firstSpan.getBoundingClientRect()
-      const r2 = secondSpan.getBoundingClientRect()
-
-      firstX = PAD + (r1.left - rect.left)
-      firstY = PAD + (r1.top - rect.top) + r1.height / 2
-      secondX = PAD + (r2.left - rect.left)
-      secondY = PAD + (r2.top - rect.top) + r2.height / 2
+      if (word !== 'second' && !firstSpan) return
+      if (word !== 'first' && !secondSpan) return
 
       const { firstColor, secondColor } = getThemeColors()
-      octx.fillStyle = firstColor
-      octx.fillText(firstPart, firstX, firstY)
-      octx.fillStyle = secondColor
-      octx.fillText(secondPart, secondX, secondY)
+      if (firstSpan) {
+        const r1 = firstSpan.getBoundingClientRect()
+        firstX = PAD + (r1.left - rect.left)
+        firstY = PAD + (r1.top - rect.top) + r1.height / 2
+        octx.fillStyle = firstColor
+        octx.fillText(firstPart, firstX, firstY)
+      }
+      if (secondSpan) {
+        const r2 = secondSpan.getBoundingClientRect()
+        secondX = PAD + (r2.left - rect.left)
+        secondY = PAD + (r2.top - rect.top) + r2.height / 2
+        octx.fillStyle = secondColor
+        octx.fillText(secondPart, secondX, secondY)
+      }
 
       const img = octx.getImageData(0, 0, totalW, totalH).data
       const nextParticles: GlyphParticle[] = []
@@ -163,10 +168,14 @@ const HeroName: React.FC<HeroNameProps> = ({
       ctx.font = fontSpec
       ctx.textBaseline = 'middle'
       ctx.textAlign = 'left'
-      ctx.fillStyle = firstColor
-      ctx.fillText(firstPart, firstX, firstY)
-      ctx.fillStyle = secondColor
-      ctx.fillText(secondPart, secondX, secondY)
+      if (word !== 'second') {
+        ctx.fillStyle = firstColor
+        ctx.fillText(firstPart, firstX, firstY)
+      }
+      if (word !== 'first') {
+        ctx.fillStyle = secondColor
+        ctx.fillText(secondPart, secondX, secondY)
+      }
       ctx.restore()
     }
 
@@ -314,7 +323,7 @@ const HeroName: React.FC<HeroNameProps> = ({
       window.removeEventListener('mousemove', onPointerMove)
       document.removeEventListener('mouseleave', onPointerLeave)
     }
-  }, [])
+  }, [word])
 
   return (
     <motion.h1
@@ -325,28 +334,33 @@ const HeroName: React.FC<HeroNameProps> = ({
       transition={transition}
       style={{
         position: 'relative',
-        fontFamily: "'Roboto Slab', serif",
-        fontWeight: 600,
+        fontFamily: "'Barlow Condensed', 'Anton', sans-serif",
+        fontWeight: 900,
         fontStyle: 'normal',
-        margin: '0 0 14px',
+        margin: 0,
         color: canvasReady ? 'transparent' : undefined,
         userSelect: 'none',
       }}
     >
-      <span
-        ref={firstSpanRef}
-        className="hero-name-white"
-        style={canvasReady ? { color: 'transparent' } : undefined}
-      >
-        Divyank
-      </span>{' '}
-      <span
-        ref={secondSpanRef}
-        className="hero-name-accent"
-        style={canvasReady ? { color: 'transparent' } : undefined}
-      >
-        Prajapati
-      </span>
+      {word !== 'second' && (
+        <span
+          ref={firstSpanRef}
+          className="hero-name-white"
+          style={canvasReady ? { color: 'transparent' } : undefined}
+        >
+          DIVYANK
+        </span>
+      )}
+      {word === 'both' && ' '}
+      {word !== 'first' && (
+        <span
+          ref={secondSpanRef}
+          className="hero-name-accent"
+          style={canvasReady ? { color: 'transparent' } : undefined}
+        >
+          PRAJAPATI
+        </span>
+      )}
 
       <canvas
         ref={canvasRef}

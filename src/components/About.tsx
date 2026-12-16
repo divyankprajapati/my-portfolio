@@ -9,6 +9,7 @@ import {
   Target,
 } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import heroManImg from '../assets/hero-man.png'
 import './About.css'
 
 const DETAILS = [
@@ -60,8 +61,8 @@ const About: React.FC = () => {
         {/* ── Top Featured Developer Card ── */}
         <motion.article
           className="about-featured-card"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
@@ -151,6 +152,16 @@ const About: React.FC = () => {
                 </a>
               </div>
             </div>
+          </div>
+
+          {/* Right: Portrait Dock Slot */}
+          <div id="about-portrait-slot" className="about-portrait-wrap">
+            <span className="about-portrait-glow" aria-hidden="true" />
+            <img
+              src={heroManImg}
+              alt="Divyank Prajapati"
+              className="about-portrait-img"
+            />
           </div>
         </motion.article>
 

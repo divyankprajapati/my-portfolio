@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto+Slab:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto+Slab:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
   --hero-frame-pad: 14px;
@@ -32,7 +32,7 @@
 .viewport-frame {
   position: fixed;
   inset: 0;
-  z-index: 28;
+  z-index: 45;
   overflow: hidden;
   pointer-events: none;
 }
@@ -118,32 +118,34 @@
 
 /* Hero name */
 .hero-name {
-  font-family: 'Roboto Slab', serif;
-  font-weight: 600;
+  font-family: 'Barlow Condensed', 'Anton', sans-serif;
+  font-weight: 900;
   font-style: normal;
-  font-size: clamp(2.8rem, 8.2vw, 7.6rem);
-  line-height: 1.04;
+  font-size: clamp(3.2rem, 8.5vw, 7.5rem);
+  line-height: 0.92;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .hero-name-white {
-  color: var(--text-primary);
-  margin-right: 0.26em;
+  color: #f5f2eb;
 }
 
-.hero-name-accent { color: var(--page-accent); }
+:root[data-theme='light'] .hero-name-white {
+  color: var(--text-primary);
+}
+
+.hero-name-accent { color: #ff5500; }
 
 /* Hero description */
 .hero-desc {
   font-size: 0.95rem;
   color: var(--text-secondary);
   font-weight: 300;
-  line-height: 1.85;
-  margin: 0 0 24px;
-  max-width: 620px;
-  margin-left: auto;
-  margin-right: auto;
+  line-height: 1.8;
+  margin: 0 auto 24px;
+  max-width: 600px;
 }
 
 .hero-desc-accent { color: var(--page-accent-light); font-weight: 500; }
@@ -157,7 +159,7 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 30;
+  z-index: 50;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -477,22 +479,95 @@ a.hero-contact-item:hover {
 /* Mobile wrapper: hidden by default, shown on mobile */
 .hero-mobile-wrap { display: none; }
 
-/* Content block */
+/* Content block: Centered 2-line display hero with pill portrait */
 .hero-content-block {
   position: absolute;
-  top: 47%;
+  top: 44%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 6;
+  z-index: 15;
   text-align: center;
-  width: min(1240px, 94vw);
+  width: min(1100px, 90vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-name-lockup {
+  width: fit-content;
+  margin: 0 auto 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 0.15em;
+  font-size: clamp(3.2rem, 8.5vw, 7.5rem);
+}
+
+.hero-top-name-row {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-name-top,
+.hero-name-bottom {
+  font-size: 1em;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.hero-name-bottom {
+  text-align: left;
+  margin-left: 1.48em !important;
+}
+
+.hero-pill-portrait {
+  position: relative;
+  z-index: 20;
+  transform-origin: center center;
+  height: 0.85em;
+  aspect-ratio: 0.72 / 1;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 85, 0, 0.28), rgba(24, 24, 28, 0.92));
+  border: 1.5px solid #ff5500;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 85, 0, 0.2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+:root[data-theme='light'] .hero-pill-portrait {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 85, 0, 0.18), rgba(235, 226, 217, 0.95));
+  box-shadow: 0 14px 28px rgba(17, 17, 20, 0.14);
+}
+
+.hero-pill-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.06) brightness(0.96);
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 /* ── Tablet: ≤ 1024px ── */
 @media (max-width: 1024px) {
   .hero-side { display: none !important; }
   .hero-nav-right { gap: 18px; }
-  .hero-content-block { width: 92vw; }
+  .hero-content-block {
+    width: 92vw;
+  }
 }
 
 @media (max-width: 768px) {
