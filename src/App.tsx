@@ -7,6 +7,7 @@ import Experience from './components/Experience'
 import Skills from './components/Skills'
 import SideMenu from './components/SideMenu'
 import PortraitScrollTransition from './components/PortraitScrollTransition'
+import OpeningIntro from './components/OpeningIntro'
 
 export type ThemeMode = 'dark' | 'light'
 
@@ -20,6 +21,7 @@ const getInitialTheme = (): ThemeMode => {
 
 const App: React.FC = () => {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme)
+  const [introDone, setIntroDone] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuClosing, setMenuClosing] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
@@ -71,6 +73,13 @@ const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <CustomCursor />
+      {!introDone && (
+        <OpeningIntro
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onComplete={() => setIntroDone(true)}
+        />
+      )}
       <SideMenu
         isOpen={menuOpen}
         activeSection={activeSection}

@@ -499,7 +499,7 @@ a.hero-contact-item:hover {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  row-gap: 0.15em;
+  row-gap: 0.18em;
   font-size: clamp(3.2rem, 8.5vw, 7.5rem);
 }
 
