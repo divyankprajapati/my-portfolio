@@ -357,12 +357,14 @@
   background-size: 22px 22px;
   border: 1.5px dashed var(--about-card-dashed-border);
   box-shadow: var(--about-paper-shadow);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+  will-change: transform, opacity;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 240ms ease;
 }
 
 .about-archive-card:hover {
   transform: translateY(-4px);
   border-color: rgba(255, 90, 31, 0.55);
+  box-shadow: var(--about-paper-shadow), 0 0 28px rgba(255, 90, 31, 0.14);
 }
 
 .about-archive-meta {

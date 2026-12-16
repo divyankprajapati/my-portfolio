@@ -3,6 +3,7 @@
   position: relative;
   z-index: 2;
   min-height: 100vh;
+  overflow-x: clip;
   background: var(--page-background);
   transition:
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
@@ -199,7 +200,28 @@
   font-weight: 500;
   color: #f5eee8;
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
+}
+
+.site-menu-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 90, 31, 0.55);
+  background: rgba(255, 90, 31, 0.14);
+  color: #f5eee8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-menu-resume-btn:hover {
+  background: var(--page-accent);
+  border-color: var(--page-accent);
+  color: #f5eee8 !important;
 }
 
 a.site-menu-meta-value:hover,
@@ -291,14 +313,19 @@ button.site-menu-meta-value:hover {
   }
   .site-menu-panel {
     width: 78vw;
-    padding: 20px 24px 28px;
+    padding: 20px 20px 26px;
   }
   .site-menu-link {
-    font-size: clamp(2rem, 9vw, 2.7rem);
+    font-size: clamp(1.85rem, 8.5vw, 2.5rem);
   }
   .site-menu-meta {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
+  }
+  .site-menu-resume-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 10px 14px;
   }
 }
 

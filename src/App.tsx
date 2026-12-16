@@ -28,6 +28,13 @@ const App: React.FC = () => {
   const [menuScrollY, setMenuScrollY] = useState(0)
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [])
+
+  useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     window.localStorage.setItem('portfolio-theme', theme)
   }, [theme])

@@ -67,8 +67,10 @@ const sampleCenteredName = (width: number, height: number) => {
 }
 
 const sampleHeroName = (width: number, height: number) => {
-  const topEl = document.querySelector<HTMLElement>('.hero-name-top')
-  const botEl = document.querySelector<HTMLElement>('.hero-name-bottom')
+  const topEl = Array.from(document.querySelectorAll<HTMLElement>('.hero-name-top'))
+    .find(el => el.getBoundingClientRect().width > 0)
+  const botEl = Array.from(document.querySelectorAll<HTMLElement>('.hero-name-bottom'))
+    .find(el => el.getBoundingClientRect().width > 0)
   if (!topEl || !botEl) return sampleCenteredName(width, height)
 
   const off = document.createElement('canvas')
@@ -133,7 +135,7 @@ const OpeningIntro: React.FC<OpeningIntroProps> = ({
 
     window.setTimeout(() => {
       onComplete()
-    }, 680)
+    }, 860)
   }, [onComplete])
 
   useEffect(() => {
@@ -144,8 +146,8 @@ const OpeningIntro: React.FC<OpeningIntroProps> = ({
     }
 
     const hudTimer = window.setTimeout(() => setHudVisible(true), 450)
-    // Phase 3 cross-fade starts right as Phase 2 settles onto the Hero name
-    const autoExitTimer = window.setTimeout(() => triggerExit(), 2450)
+    // Phase 3 cross-fade starts as Phase 2 settles onto the Hero name
+    const autoExitTimer = window.setTimeout(() => triggerExit(), 2650)
 
     const onWheel = () => triggerExit()
     const onTouchMove = () => triggerExit()
@@ -263,8 +265,8 @@ const OpeningIntro: React.FC<OpeningIntroProps> = ({
     }
 
     const startTime = performance.now()
-    const PHASE1_END = 1550 // 0s – 1.55s: Converge into centered name
-    const PHASE2_END = 2450 // 1.55s – 2.45s: Disperse & travel to Hero name lockup
+    const PHASE1_END = 1700 // 0s – 1.7s: Converge into centered name
+    const PHASE2_END = 2700 // 1.7s – 2.7s: Disperse & travel to Hero name lockup
 
     const render = (now: number) => {
       if (disposed) return
@@ -299,6 +301,7 @@ const OpeningIntro: React.FC<OpeningIntroProps> = ({
         let x = p.mx
         let y = p.my
         let z = p.mz
+        let parallaxFactor = 1
 
         if (elapsed <= PHASE1_END) {
           const t1 = easeOutCubic(Math.min(1, elapsed / PHASE1_END))
@@ -312,13 +315,16 @@ const OpeningIntro: React.FC<OpeningIntroProps> = ({
           const staggered = Math.min(1, Math.max(0, (raw2 - p.delay) / (1 - p.delay)))
           const t2 = easeInOutCubic(staggered)
           const wave = Math.sin(Math.PI * staggered)
+          const driftFade = 1 - t2
+          const driftX = Math.cos(timeSec * p.speed + p.phase) * (1.8 * driftFade)
+          const driftY = Math.sin(timeSec * p.speed + p.phase) * (1.8 * driftFade)
 
-          x = p.mx + (p.tx - p.mx) * t2 + p.wx * wave
-          y = p.my + (p.ty - p.my) * t2 + p.wy * wave
+          x = p.mx + (p.tx - p.mx) * t2 + p.wx * wave + driftX
+          y = p.my + (p.ty - p.my) * t2 + p.wy * wave + driftY
           z = p.mz + (p.tz - p.mz) * t2
+          parallaxFactor = driftFade
         }
 
-        const parallaxFactor = elapsed <= PHASE1_END ? 1 : Math.max(0, 1 - (elapsed - PHASE1_END) / 600)
         const px = x - width / 2 + smoothNx * (20 + z * 0.06) * parallaxFactor
         const py = y - height / 2 + smoothNy * (14 + z * 0.06) * parallaxFactor
         const persp = focal / Math.max(120, focal + z)

@@ -250,23 +250,34 @@ const Hero: React.FC<HeroProps> = ({
           MOBILE layout (shown â‰¤600px)
           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <div className="hero-mobile-wrap">
-        <motion.div
-          className="hero-mobile-photo"
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <img src={heroManImg} alt="Divyank Prajapati portrait" />
-        </motion.div>
-
         {/* Content */}
         <div className="hero-mobile-content">
-          <HeroName
-            className="hero-name"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
-          />
+          <div className="hero-name-lockup">
+            <div className="hero-top-name-row">
+              <HeroName
+                word="first"
+                className="hero-name hero-name-top"
+                initial={{ opacity: 0, y: 0 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.85, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+              />
+              <div className="hero-pill-portrait">
+                <img
+                  src={heroManImg}
+                  alt="Divyank Prajapati"
+                  className="hero-pill-img"
+                />
+              </div>
+            </div>
+
+            <HeroName
+              word="second"
+              className="hero-name hero-name-bottom"
+              initial={{ opacity: 0, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+            />
+          </div>
 
           <motion.p className="hero-desc" {...fadeUp(0.5)}>
             I'm a <span className="hero-desc-accent">MERN Stack Developer</span> at Limbani Software, building modern web

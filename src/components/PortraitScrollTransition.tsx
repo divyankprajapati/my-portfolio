@@ -21,6 +21,7 @@ const PortraitScrollTransition: React.FC = () => {
     let startRect: DocRect | null = null
     let endRect: DocRect | null = null
     let endScroll = 600
+    let smoothSy = window.scrollY
 
     const setSlotVisibility = (mode: 'hero' | 'moving' | 'about' | 'static') => {
       const heroSlot = document.getElementById('hero-portrait-slot')
@@ -86,7 +87,16 @@ const PortraitScrollTransition: React.FC = () => {
         return
       }
 
-      const sy = window.scrollY
+      const targetSy = window.scrollY
+      const diff = targetSy - smoothSy
+      if (Math.abs(diff) > 0.35) {
+        smoothSy += diff * 0.28
+        rafId = requestAnimationFrame(updateFrame)
+      } else {
+        smoothSy = targetSy
+      }
+
+      const sy = smoothSy
       const p = clamp(sy / endScroll, 0, 1)
 
       if (p <= 0.002) {
