@@ -14,7 +14,6 @@ const PortraitScrollTransition: React.FC = () => {
   const floatingRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)')
     const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     let rafId = 0
@@ -22,10 +21,16 @@ const PortraitScrollTransition: React.FC = () => {
     let endRect: DocRect | null = null
     let endScroll = 600
     let smoothSy = window.scrollY
+    let isMobile = window.innerWidth < 768
 
-    const setSlotVisibility = (mode: 'hero' | 'moving' | 'about' | 'static') => {
-      const heroSlot = document.getElementById('hero-portrait-slot')
-      const heroImg = document.querySelector<HTMLElement>('#hero-portrait-slot .hero-pill-img')
+    const getVisibleHeroSlot = () =>
+      Array.from(document.querySelectorAll<HTMLElement>('.hero-pill-portrait')).find(
+        el => el.getBoundingClientRect().width > 0,
+      ) ?? null
+
+    const setSlotVisibility = (mode: 'hero' | 'moving' | 'about' | 'static', mobileFade = 1) => {
+      const heroSlot = getVisibleHeroSlot()
+      const heroImg = heroSlot?.querySelector<HTMLElement>('.hero-pill-img') ?? null
       const aboutImg = document.querySelector<HTMLElement>('#about-portrait-slot .about-portrait-img')
       const floater = floatingRef.current
 
@@ -39,22 +44,25 @@ const PortraitScrollTransition: React.FC = () => {
 
       if (heroSlot) heroSlot.style.opacity = mode === 'hero' ? '1' : '0'
       if (heroImg) heroImg.style.opacity = mode === 'hero' ? '1' : '0'
-      if (aboutImg) aboutImg.style.opacity = mode === 'about' ? '1' : '0'
-      if (floater) floater.style.opacity = mode === 'moving' ? '1' : '0'
+      if (aboutImg) aboutImg.style.opacity = !isMobile && mode === 'about' ? '1' : '0'
+      if (floater) {
+        floater.style.opacity = mode === 'moving' ? String(mobileFade) : '0'
+      }
     }
 
     const measure = () => {
-      if (mq.matches || reducedMq.matches) {
+      isMobile = window.innerWidth < 768
+      if (reducedMq.matches) {
         setSlotVisibility('static')
         return
       }
 
-      const heroSlot = document.getElementById('hero-portrait-slot')
+      const heroSlot = getVisibleHeroSlot()
       const aboutSlot = document.getElementById('about-portrait-slot')
-      if (!heroSlot || !aboutSlot) return
+      const aboutSection = document.getElementById('about')
+      if (!heroSlot) return
 
       const hr = heroSlot.getBoundingClientRect()
-      const ar = aboutSlot.getBoundingClientRect()
       const sy = window.scrollY
       const sx = window.scrollX
 
@@ -64,17 +72,31 @@ const PortraitScrollTransition: React.FC = () => {
         width: hr.width,
         height: hr.height,
       }
-      endRect = {
-        left: ar.left + sx,
-        top: ar.top + sy,
-        width: ar.width,
-        height: ar.height,
+
+      if (isMobile) {
+        const mobW = Math.min(window.innerWidth * 0.62, 230)
+        const mobH = Math.round(mobW * 1.28)
+        const aboutTop = aboutSection ? aboutSection.getBoundingClientRect().top + sy : window.innerHeight
+        endRect = {
+          left: (window.innerWidth - mobW) / 2,
+          top: aboutTop - window.innerHeight * 0.35,
+          width: mobW,
+          height: mobH,
+        }
+        endScroll = Math.max(240, aboutTop - window.innerHeight * 0.25)
+      } else if (aboutSlot) {
+        const ar = aboutSlot.getBoundingClientRect()
+        endRect = {
+          left: ar.left + sx,
+          top: ar.top + sy,
+          width: ar.width,
+          height: ar.height,
+        }
+        endScroll = Math.max(240, endRect.top + endRect.height / 2 - window.innerHeight / 2)
       }
 
-      endScroll = Math.max(240, endRect.top + endRect.height / 2 - window.innerHeight / 2)
-
       const floater = floatingRef.current
-      if (floater && endRect.width > 0 && endRect.height > 0) {
+      if (floater && endRect && endRect.width > 0 && endRect.height > 0) {
         floater.style.width = `${endRect.width}px`
         floater.style.height = `${endRect.height}px`
       }
@@ -82,7 +104,7 @@ const PortraitScrollTransition: React.FC = () => {
 
     const updateFrame = () => {
       rafId = 0
-      if (mq.matches || reducedMq.matches || !startRect || !endRect) {
+      if (reducedMq.matches || !startRect || !endRect) {
         setSlotVisibility('static')
         return
       }
@@ -104,12 +126,13 @@ const PortraitScrollTransition: React.FC = () => {
         return
       }
 
-      if (p >= 0.998) {
+      if (p >= 0.992) {
         setSlotVisibility('about')
         return
       }
 
-      setSlotVisibility('moving')
+      const mobileFade = isMobile ? clamp(1 - Math.max(0, p - 0.68) / 0.3, 0, 1) : 1
+      setSlotVisibility('moving', mobileFade)
 
       const floater = floatingRef.current
       if (!floater) return
@@ -129,8 +152,9 @@ const PortraitScrollTransition: React.FC = () => {
       const linearH = startRect.height + (endRect.height - startRect.height) * t
 
       // Scale up cleanly in the center of the viewport mid-scroll
-      const curW = linearW + bell * (baseW * 0.28)
-      const curH = linearH + bell * (baseH * 0.28)
+      const boost = isMobile ? 0.14 : 0.28
+      const curW = linearW + bell * (baseW * boost)
+      const curH = linearH + bell * (baseH * boost)
 
       const linearX = sX + (eX - sX) * t
       const linearY = sY + (eY - sY) * t
@@ -138,9 +162,15 @@ const PortraitScrollTransition: React.FC = () => {
       const centerX = (window.innerWidth - curW) / 2
       const centerY = (window.innerHeight - curH) / 2
 
-      // At p=0.5 (bell=1), portrait reaches exact viewport center
-      const curX = linearX + (centerX - linearX) * bell
-      const curY = linearY + (centerY - linearY) * bell
+      // Smoothly interpolate from start slot to viewport center on mobile (zero snap)
+      const mobileT = clamp(p * 2.0, 0, 1)
+      const mobileEase = mobileT * mobileT * (3 - 2 * mobileT)
+      const curX = isMobile
+        ? sX + (centerX - sX) * mobileEase
+        : linearX + (centerX - linearX) * bell
+      const curY = isMobile
+        ? sY + (centerY - sY) * mobileEase
+        : linearY + (centerY - linearY) * bell
 
       const scaleX = curW / baseW
       const scaleY = curH / baseH
@@ -180,7 +210,6 @@ const PortraitScrollTransition: React.FC = () => {
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true })
     window.addEventListener('resize', handleResize)
-    mq.addEventListener('change', handleResize)
     reducedMq.addEventListener('change', handleResize)
 
     return () => {
@@ -188,7 +217,6 @@ const PortraitScrollTransition: React.FC = () => {
       if (rafId) cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', scheduleUpdate)
       window.removeEventListener('resize', handleResize)
-      mq.removeEventListener('change', handleResize)
       reducedMq.removeEventListener('change', handleResize)
       setSlotVisibility('static')
     }

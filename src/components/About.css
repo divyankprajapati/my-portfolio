@@ -430,6 +430,12 @@
   }
 }
 
+@media (max-width: 767px) {
+  .about-portrait-wrap {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   .about-archive-grid {
     grid-template-columns: 1fr;
