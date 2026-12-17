@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import {
   Briefcase,
   Code2,
+  ArrowUpRight,
   GraduationCap,
   MapPin,
   Sparkles,
@@ -57,6 +58,13 @@ const About: React.FC = () => {
   return (
     <section id="about" className="about-section" aria-labelledby="about-heading">
       <div className="about-container">
+        <div className="about-education-row">
+          <a className="about-education-button" href="#certifications">
+            <GraduationCap size={17} aria-hidden="true" />
+            <span>Education</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </div>
 
         {/* ── Top Featured Developer Card ── */}
         <motion.article
