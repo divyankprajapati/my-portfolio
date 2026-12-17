@@ -39,12 +39,12 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'React',        icon: <SiReact />,       color: '#ff5a1f' },
-      { label: 'Next.js',      icon: <SiNextdotjs />,   color: '#ff5a1f' },
-      { label: 'TypeScript',   icon: <SiTypescript />,  color: '#ff5a1f' },
-      { label: 'HTML5',        icon: <SiHtml5 />,       color: '#ff5a1f' },
-      { label: 'CSS3',         icon: <SiCss />,         color: '#ff5a1f' },
-      { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#ff5a1f' },
+      { label: 'React',        icon: <SiReact />,       color: '#61DAFB' },
+      { label: 'Next.js',      icon: <SiNextdotjs />,   color: 'var(--text-primary)' },
+      { label: 'TypeScript',   icon: <SiTypescript />,  color: '#3178C6' },
+      { label: 'HTML5',        icon: <SiHtml5 />,       color: '#E34F26' },
+      { label: 'CSS3',         icon: <SiCss />,         color: '#1572B6' },
+      { label: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#06B6D4' },
     ],
   },
   {
@@ -56,10 +56,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'Node.js',    icon: <SiNodedotjs />, color: '#ff5a1f' },
-      { label: 'Express.js', icon: <SiExpress />,   color: '#ff5a1f' },
-      { label: 'Python',     icon: <SiPython />,    color: '#ff5a1f' },
-      { label: 'Java',       icon: <FaJava />,      color: '#ff5a1f' },
+      { label: 'Node.js',    icon: <SiNodedotjs />, color: '#5FA04E' },
+      { label: 'Express.js', icon: <SiExpress />,   color: 'var(--text-primary)' },
+      { label: 'Python',     icon: <SiPython />,    color: '#3776AB' },
+      { label: 'Java',       icon: <FaJava />,      color: '#ED8B00' },
     ],
   },
   {
@@ -71,10 +71,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'MongoDB',  icon: <SiMongodb />,  color: '#ff5a1f' },
-      { label: 'MySQL',    icon: <SiMysql />,    color: '#ff5a1f' },
-      { label: 'Firebase', icon: <SiFirebase />, color: '#ff5a1f' },
-      { label: 'GitHub',   icon: <SiGithub />,   color: '#ff5a1f' },
+      { label: 'MongoDB',  icon: <SiMongodb />,  color: '#47A248' },
+      { label: 'MySQL',    icon: <SiMysql />,    color: '#4479A1' },
+      { label: 'Firebase', icon: <SiFirebase />, color: '#FFCA28' },
+      { label: 'GitHub',   icon: <SiGithub />,   color: 'var(--text-primary)' },
     ],
   },
   {
@@ -86,10 +86,10 @@ const SKILL_CARDS = [
       </svg>
     ),
     techs: [
-      { label: 'Git',     icon: <SiGit />,    color: '#ff5a1f' },
-      { label: 'Docker',  icon: <SiDocker />, color: '#ff5a1f' },
-      { label: 'VS Code', icon: <VscCode />,  color: '#ff5a1f' },
-      { label: 'Linux',   icon: <SiLinux />,  color: '#ff5a1f' },
+      { label: 'Git',     icon: <SiGit />,    color: '#F05032' },
+      { label: 'Docker',  icon: <SiDocker />, color: '#2496ED' },
+      { label: 'VS Code', icon: <VscCode />,  color: '#007ACC' },
+      { label: 'Linux',   icon: <SiLinux />,  color: '#FCC624' },
     ],
   },
 ]

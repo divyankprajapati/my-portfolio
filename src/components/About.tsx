@@ -1,13 +1,16 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React, { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
-  Briefcase,
-  Code2,
   ArrowUpRight,
+  Award,
+  Briefcase,
+  Calendar,
+  Code2,
   GraduationCap,
   MapPin,
   Sparkles,
   Target,
+  X,
 } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import heroManImg from '../assets/hero-man.png'
@@ -54,16 +57,72 @@ const ARCHIVE_CARDS = [
   },
 ]
 
+const EDUCATION_ITEMS = [
+  {
+    num: '01',
+    label: 'B.E. Computer',
+    degree: 'Bachelor of Engineering (B.E.)',
+    college: 'Gujarat Technological University (GTU)',
+    field: 'Computer Engineering',
+    startYear: '2021',
+    endYear: '2025',
+    grade: '7.74 CGPA',
+  },
+  {
+    num: '02',
+    label: 'HSC (12th)',
+    degree: 'Higher Secondary Certificate (HSC)',
+    college: 'GSEB Board · Mehsana, Gujarat',
+    field: 'Science Stream (PCM)',
+    startYear: '2019',
+    endYear: '2021',
+    grade: 'Completed',
+  },
+  {
+    num: '03',
+    label: 'SSC (10th)',
+    degree: 'Secondary School Certificate (SSC)',
+    college: 'GSEB Board · Mehsana, Gujarat',
+    field: 'General Studies & Mathematics',
+    startYear: '2018',
+    endYear: '2019',
+    grade: 'Completed',
+  },
+]
+
 const About: React.FC = () => {
+  const [eduOpen, setEduOpen] = useState(false)
+  const [activeEduIdx, setActiveEduIdx] = useState(0)
+  const activeEdu = EDUCATION_ITEMS[activeEduIdx] ?? EDUCATION_ITEMS[0]
+
+  useEffect(() => {
+    if (!eduOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setEduOpen(false)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [eduOpen])
+
   return (
     <section id="about" className="about-section" aria-labelledby="about-heading">
       <div className="about-container">
         <div className="about-education-row">
-          <a className="about-education-button" href="#certifications">
+          <button
+            type="button"
+            className="about-education-button bracket-hover"
+            onClick={() => setEduOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={eduOpen}
+          >
             <GraduationCap size={17} aria-hidden="true" />
             <span>Education</span>
             <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          </button>
         </div>
 
         {/* ── Top Featured Developer Card ── */}
@@ -89,11 +148,16 @@ const About: React.FC = () => {
 
             <div className="about-snapshot-body">
               <div className="about-snapshot-metrics">
-                <div className="about-metric">
+                <button
+                  type="button"
+                  className="about-metric about-metric-clickable"
+                  onClick={() => setEduOpen(true)}
+                  aria-label="Open education details"
+                >
                   <span className="about-metric-label">DEGREE</span>
                   <strong className="about-metric-value">7.74 CGPA</strong>
-                  <small>B.E. Computer</small>
-                </div>
+                  <small>B.E. Computer · View ↗</small>
+                </button>
                 <div className="about-metric is-accent">
                   <span className="about-metric-label">CURRENTLY AT</span>
                   <strong className="about-metric-value">Limbani Software</strong>
@@ -104,13 +168,34 @@ const About: React.FC = () => {
               <dl className="about-snapshot-list">
                 {DETAILS.map(detail => {
                   const Icon = detail.icon
+                  const isEducation = detail.label === 'Education'
                   return (
-                    <div key={detail.label} className="about-snapshot-row">
+                    <div
+                      key={detail.label}
+                      className={`about-snapshot-row${isEducation ? ' is-clickable' : ''}`}
+                      onClick={isEducation ? () => setEduOpen(true) : undefined}
+                      role={isEducation ? 'button' : undefined}
+                      tabIndex={isEducation ? 0 : undefined}
+                      onKeyDown={
+                        isEducation
+                          ? e => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault()
+                                setEduOpen(true)
+                              }
+                            }
+                          : undefined
+                      }
+                      aria-label={isEducation ? 'Open education details popup' : undefined}
+                    >
                       <dt>
                         <Icon size={14} aria-hidden="true" />
                         <span>{detail.label}</span>
                       </dt>
-                      <dd>{detail.value}</dd>
+                      <dd>
+                        <span>{detail.value}</span>
+                        {isEducation && <span className="about-edu-pill">Details ↗</span>}
+                      </dd>
                     </div>
                   )
                 })}
@@ -209,6 +294,171 @@ const About: React.FC = () => {
         </div>
 
       </div>
+
+      {/* ── Education Folder-Tab Popup Modal ── */}
+      <AnimatePresence>
+        {eduOpen && (
+          <motion.div
+            className="about-edu-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.26, ease: 'easeOut' }}
+            onClick={() => setEduOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="edu-modal-title"
+          >
+            <motion.div
+              className="about-edu-folder-wrap"
+              initial={{ opacity: 0, scale: 0.94, y: 28 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 18 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              onClick={e => e.stopPropagation()}
+            >
+              {/* Top-left angled folder tab */}
+              <div className="about-edu-tab-row">
+                <div className="about-edu-folder-tab">
+                  <span>Divyank Prajapati, Full-Stack Developer</span>
+                </div>
+                <button
+                  type="button"
+                  className="about-edu-close bracket-hover"
+                  onClick={() => setEduOpen(false)}
+                  aria-label="Close education popup"
+                >
+                  <X size={17} />
+                </button>
+              </div>
+
+              {/* Black folder body */}
+              <div className="about-edu-modal">
+                <div className="about-edu-main-grid">
+                  {/* Left: Large numbered list */}
+                  <ul className="about-edu-nav-list" aria-label="Education sections">
+                    {EDUCATION_ITEMS.map((item, idx) => {
+                      const isActive = idx === activeEduIdx
+                      return (
+                        <motion.li
+                          key={item.num}
+                          initial={{ opacity: 0, x: -18 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.36, delay: 0.06 + idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          <button
+                            type="button"
+                            className={`about-edu-nav-item${isActive ? ' is-active' : ''}`}
+                            onClick={() => setActiveEduIdx(idx)}
+                            onMouseEnter={() => setActiveEduIdx(idx)}
+                          >
+                            <span className="about-edu-nav-num">{item.num}</span>
+                            <span className="about-edu-nav-label">{item.label}</span>
+                          </button>
+                        </motion.li>
+                      )
+                    })}
+                  </ul>
+
+                  {/* Right: Active item details */}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeEdu.num}
+                      className="about-edu-detail-panel"
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="about-edu-detail-top">
+                        {activeEdu.grade && (
+                          <span className="about-edu-score">
+                            <Award size={13} aria-hidden="true" />
+                            <span>{activeEdu.grade}</span>
+                          </span>
+                        )}
+                        <span className="about-edu-period">
+                          <Calendar size={13} aria-hidden="true" />
+                          <span>{activeEdu.startYear} – {activeEdu.endYear}</span>
+                        </span>
+                      </div>
+
+                      <h3 id="edu-modal-title" className="about-edu-detail-title">
+                        {activeEdu.degree}
+                      </h3>
+
+                      <dl className="about-edu-fields-grid">
+                        <div className="about-edu-field-row">
+                          <dt>Degree / Qualification</dt>
+                          <dd>{activeEdu.degree}</dd>
+                        </div>
+                        <div className="about-edu-field-row">
+                          <dt>College / University</dt>
+                          <dd>{activeEdu.college}</dd>
+                        </div>
+                        <div className="about-edu-field-row">
+                          <dt>Field of Study</dt>
+                          <dd>{activeEdu.field}</dd>
+                        </div>
+                        <div className="about-edu-field-row">
+                          <dt>Start Year</dt>
+                          <dd>{activeEdu.startYear}</dd>
+                        </div>
+                        <div className="about-edu-field-row">
+                          <dt>End Year</dt>
+                          <dd>{activeEdu.endYear}</dd>
+                        </div>
+                        {activeEdu.grade && (
+                          <div className="about-edu-field-row">
+                            <dt>Grade / CGPA</dt>
+                            <dd className="is-accent">{activeEdu.grade}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Bottom bar */}
+                <div className="about-edu-footer">
+                  <div className="about-edu-footer-links">
+                    <a
+                      href="https://github.com/divyankprajapati"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                    <a href="/Divyank_Prajapati_Resume.pdf" download>
+                      <span>My resume</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>LinkedIn</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                    <span className="about-edu-footer-loc">Mehsana, India</span>
+                  </div>
+
+                  <a
+                    href="mailto:prajapatidivyank251@gmail.com"
+                    className="about-edu-cta"
+                    onClick={() => setEduOpen(false)}
+                  >
+                    <span>Let&apos;s talk</span>
+                    <span className="about-edu-cta-circle" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
