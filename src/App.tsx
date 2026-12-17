@@ -8,10 +8,13 @@ import Skills from './components/Skills'
 import SideMenu from './components/SideMenu'
 import PortraitScrollTransition from './components/PortraitScrollTransition'
 import OpeningIntro from './components/OpeningIntro'
+import Projects from './components/Projects'
+import Certifications from './components/Certifications'
+import Contact from './components/Contact'
 
 export type ThemeMode = 'dark' | 'light'
 
-const SECTION_IDS = ['home', 'about', 'skills', 'experience']
+const SECTION_IDS = ['home', 'about', 'skills', 'experience', 'certifications', 'projects', 'contact']
 
 const getInitialTheme = (): ThemeMode => {
   if (typeof window === 'undefined') return 'dark'
@@ -121,6 +124,9 @@ const App: React.FC = () => {
         <About />
         <Skills />
         <Experience />
+        <Certifications />
+        <Projects />
+        <Contact />
         <footer className="site-footer">&copy; 2025 Divyank Prajapati. All rights reserved.</footer>
       </div>
     </MotionConfig>

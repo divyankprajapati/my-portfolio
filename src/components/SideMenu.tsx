@@ -16,6 +16,9 @@ const MENU_ITEMS = [
   { id: 'about', label: 'About', index: '02' },
   { id: 'skills', label: 'Skills', index: '03' },
   { id: 'experience', label: 'Experience', index: '04' },
+  { id: 'certifications', label: 'Certifications', index: '05' },
+  { id: 'projects', label: 'Projects', index: '06' },
+  { id: 'contact', label: 'Contact', index: '07' },
 ]
 
 const SideMenu: React.FC<SideMenuProps> = ({
