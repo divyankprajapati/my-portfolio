@@ -20,7 +20,7 @@ const Certifications: React.FC = () => (
       <motion.header className="credentials-header" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
         <div>
           <p className="credentials-eyebrow">MILESTONES & CONTINUOUS LEARNING</p>
-          <h2 className="credentials-title" id="credentials-title">Credentials & <em>recognition.</em></h2>
+          <h2 className="credentials-title" id="credentials-title">Certifications</h2>
         </div>
         <p className="credentials-intro">A few learning milestones and moments that keep me curious and moving forward.</p>
       </motion.header>

@@ -104,7 +104,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
 
           <div>
             <span className="site-menu-meta-label">Location</span>
-            <span className="site-menu-meta-value">Mehsana, India</span>
+            <span className="site-menu-meta-value">Mehsana, Gujarat, India 384325</span>
           </div>
 
           <div>
