@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import heroManImg from '../assets/hero-man.png'
+import heroManImg from '../assets/hero-portrait.jpg'
 
 interface DocRect {
   left: number
@@ -12,6 +12,7 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 const PortraitScrollTransition: React.FC = () => {
   const floatingRef = useRef<HTMLDivElement | null>(null)
+  const floatingImgRef = useRef<HTMLImageElement | null>(null)
 
   useEffect(() => {
     const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -177,10 +178,14 @@ const PortraitScrollTransition: React.FC = () => {
       const tx = curX + (curW - baseW) / 2
       const ty = curY + (curH - baseH) / 2
       const deg = 360 * t
-      const radiusPx = Math.round(9999 * Math.pow(1 - t, 2.5))
+      const radiusPx = Math.round(18 + (9999 - 18) * Math.pow(1 - t, 2.5))
 
       floater.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scaleX}, ${scaleY}) rotateY(${deg}deg)`
       floater.style.borderRadius = `${radiusPx}px`
+      if (floatingImgRef.current) {
+        const imgScale = 1.32 - 0.17 * t
+        floatingImgRef.current.style.transform = `scale(${imgScale.toFixed(3)})`
+      }
 
       const pillFade = Math.max(0, 1 - t * 1.35)
       floater.style.borderColor = `rgba(255, 85, 0, ${pillFade.toFixed(3)})`
@@ -265,6 +270,7 @@ const PortraitScrollTransition: React.FC = () => {
           }}
         />
         <img
+          ref={floatingImgRef}
           src={heroManImg}
           alt=""
           style={{
@@ -272,10 +278,12 @@ const PortraitScrollTransition: React.FC = () => {
             zIndex: 2,
             width: '100%',
             height: '100%',
-            objectFit: 'contain',
-            objectPosition: 'bottom center',
+            objectFit: 'cover',
+            objectPosition: '42% 18%',
+            transform: 'scale(1.32)',
+            transformOrigin: '42% 18%',
             backfaceVisibility: 'visible',
-            filter: 'contrast(1.05) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45))',
+            filter: 'contrast(1.04) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45))',
           }}
         />
       </div>

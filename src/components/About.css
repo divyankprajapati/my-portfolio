@@ -107,8 +107,9 @@
   align-items: flex-end;
   justify-content: center;
   height: clamp(240px, 28vw, 300px);
-  margin-bottom: calc(-1 * clamp(22px, 3vw, 34px));
-  margin-right: calc(-1 * clamp(22px, 3vw, 34px));
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 90, 31, 0.28);
   pointer-events: none;
   will-change: transform, opacity;
 }
@@ -127,9 +128,11 @@
   z-index: 2;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-  filter: contrast(1.05) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+  object-fit: cover;
+  object-position: 42% 18%;
+  transform: scale(1.15);
+  transform-origin: 42% 18%;
+  filter: contrast(1.04) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
 }
 
 .about-featured-card:hover {

@@ -8,7 +8,7 @@ import {
 } from 'react-icons/si'
 import { FaJava } from 'react-icons/fa'
 import type { ThemeMode } from '../App'
-import heroManImg from '../assets/hero-man.png'
+import heroManImg from '../assets/hero-portrait.jpg'
 import HeroName from './HeroName'
 import './Hero.css'
 
