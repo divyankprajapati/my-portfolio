@@ -39,8 +39,8 @@ const EXPERIENCES: ExperienceItem[] = [
     no: '02',
     company: 'Rishabh Software',
     role: 'Full Stack Developer Intern',
-    dates: 'Jan 2025 – Present',
-    meta: 'FULL STACK INTERN · REACT & .NET · JAN 2025 – PRESENT',
+    dates: 'Jan 2025 – Jun 2025',
+    meta: 'FULL STACK INTERN · REACT & .NET · JAN 2025 – JUN 2025',
     tech: ['React.js', 'ASP.NET Core', 'Entity Framework', 'MS SQL'],
     summary:
       'Learned software engineering fundamentals and built a complete role-based Guest House Booking System.',
