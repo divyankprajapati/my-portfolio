@@ -111,7 +111,14 @@ const About: React.FC = () => {
   return (
     <section id="about" className="about-section" aria-labelledby="about-heading">
       <div className="about-container">
-        <div className="about-education-row">
+        <header className="about-section-header">
+          <div>
+            <p className="about-eyebrow">LET ME INTRODUCE MYSELF</p>
+            <h2 id="about-heading" className="about-section-title">
+              About <em>Me.</em>
+            </h2>
+          </div>
+
           <button
             type="button"
             className="about-education-button bracket-hover"
@@ -123,7 +130,7 @@ const About: React.FC = () => {
             <span>Education</span>
             <ArrowUpRight size={15} aria-hidden="true" />
           </button>
-        </div>
+        </header>
 
         {/* ── Top Featured Developer Card ── */}
         <motion.article
@@ -205,10 +212,10 @@ const About: React.FC = () => {
 
           {/* Right: Editorial Intro Copy */}
           <div className="about-featured-copy">
-            <p className="about-eyebrow">LET ME INTRODUCE MYSELF</p>
-            <h2 id="about-heading" className="about-title">
-              About Me &amp; What I Build
-            </h2>
+            <p className="about-card-kicker">WHAT I BUILD</p>
+            <h3 className="about-title">
+              Full Stack &amp; Modern Web
+            </h3>
             <p className="about-italic-lead">
               Turning ideas into fast, scalable web applications.
             </p>
@@ -442,7 +449,7 @@ const About: React.FC = () => {
                       <span>LinkedIn</span>
                       <ArrowUpRight size={13} aria-hidden="true" />
                     </a>
-                    <span className="about-edu-footer-loc">Mehsana, India</span>
+                    <span className="about-edu-footer-loc">Mehsana, Gujarat, India 384325</span>
                   </div>
 
                   <a

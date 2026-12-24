@@ -183,7 +183,7 @@ const Hero: React.FC<HeroProps> = ({
         <motion.div className="hero-side hero-contact-info" {...fadeUp(0.9)}>
           <div className="hero-contact-item">
             <MapPin size={15} className="hero-contact-icon" aria-hidden="true" />
-            <span>Mehsana, Gujarat, India</span>
+            <span>Mehsana, Gujarat, India 384325</span>
           </div>
           <a href="tel:+919016747804" className="hero-contact-item">
             <Phone size={15} className="hero-contact-icon" aria-hidden="true" />
