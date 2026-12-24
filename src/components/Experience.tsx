@@ -88,9 +88,20 @@ const Experience: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(null)
   const [isBookOpen, setIsBookOpen] = useState(false)
   const [isClosing, setIsClosing] = useState(false)
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 860px)').matches : false
+  )
   const hasOpenedRef = useRef(false)
   const closeTimerRef = useRef<number | null>(null)
   const reducedMotion = useReducedMotion() ?? false
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 860px)')
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches)
+    setIsMobile(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   const activeBook = EXPERIENCES.find(item => item.id === openId) ?? null
   const closedOffsetX = activeBook?.no === '01' ? '-50%' : '0%'
@@ -129,7 +140,7 @@ const Experience: React.FC = () => {
       setOpenId(null)
       setIsClosing(false)
       closeTimerRef.current = null
-    }, 860)
+    }, isMobile ? 620 : 860)
   }
 
   useEffect(() => {
@@ -161,7 +172,7 @@ const Experience: React.FC = () => {
           </p>
         </header>
 
-        <div className="exp-stage-wrapper">
+        <div className={`exp-stage-wrapper${activeBook ? ' is-book-open' : ''}`}>
           {/* Resting 2-Book Grid (always mounted so sibling smoothly fades/slides out and back in) */}
           <div className="exp-books-grid">
             {EXPERIENCES.map((item, idx) => {
@@ -220,14 +231,31 @@ const Experience: React.FC = () => {
             <motion.div
               className={`exp-book-spread${isBookOpen ? ' is-open' : ''}`}
               initial={false}
-              animate={{ x: reducedMotion ? 0 : isBookOpen ? '0%' : closedOffsetX }}
+              animate={{ x: reducedMotion || isMobile ? 0 : isBookOpen ? '0%' : closedOffsetX }}
               transition={{
-                duration: reducedMotion ? 0.15 : 0.85,
+                duration: reducedMotion ? 0.15 : isMobile ? 0.6 : 0.85,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              {/* Right Page */}
-              <div className="exp-page exp-page-right">
+              {/* Right Page (Bottom Page on Mobile) */}
+              <motion.div
+                className="exp-page exp-page-right"
+                initial={false}
+                animate={
+                  isMobile && !reducedMotion
+                    ? {
+                        rotateX: isBookOpen ? 0 : -55,
+                        y: isBookOpen ? 0 : -20,
+                        opacity: isBookOpen ? 1 : 0,
+                      }
+                    : { rotateX: 0, y: 0, opacity: 1 }
+                }
+                transition={{
+                  duration: reducedMotion ? 0.15 : 0.6,
+                  delay: isMobile && !reducedMotion ? (isBookOpen ? 0.14 : 0) : 0,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
                 <div className="exp-right-showcase">
                   <div className="exp-orb-stage" aria-hidden="true">
                     <span className="exp-orb-glow" />
@@ -245,15 +273,30 @@ const Experience: React.FC = () => {
                     ))}
                   </ul>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Flipping Front Cover (0deg -> -180deg around spine) */}
+              {/* Flipping Front Cover (0deg -> -180deg around spine on desktop; top-to-bottom unfold on mobile) */}
               <motion.div
                 className="exp-cover-flipper"
                 initial={false}
-                animate={{ rotateY: isBookOpen ? -180 : 0 }}
+                animate={
+                  isMobile && !reducedMotion
+                    ? {
+                        rotateY: 0,
+                        rotateX: isBookOpen ? 0 : -65,
+                        y: isBookOpen ? 0 : -24,
+                        opacity: isBookOpen ? 1 : 0,
+                      }
+                    : {
+                        rotateY: isBookOpen ? -180 : 0,
+                        rotateX: 0,
+                        y: 0,
+                        opacity: 1,
+                      }
+                }
                 transition={{
-                  duration: reducedMotion ? 0.15 : 0.85,
+                  duration: reducedMotion ? 0.15 : isMobile ? 0.6 : 0.85,
+                  delay: isMobile && !reducedMotion ? (isBookOpen ? 0.04 : 0.08) : 0,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >

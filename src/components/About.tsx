@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import heroManImg from '../assets/hero-man.png'
+import heroManImg from '../assets/hero-portrait.jpg'
 import './About.css'
 
 const DETAILS = [
